@@ -29,33 +29,31 @@
 <meta content="https://bdedauphine.fr/uploads/DSC04314-scaled.jpg" name="twitter:image"/>
 <link href="style.css" rel="stylesheet"/>
 <style>
-    .page-hero { padding: 140px 0 80px; border-bottom: 1px solid var(--border); }
-    .page-hero-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
 
     /* ── STRUCTURE INTRO ── */
-    #structure { padding: 100px 0; border-bottom: 1px solid var(--border); }
+    #structure { padding: var(--section-space) 0; border-bottom: 1px solid var(--border); }
     .structure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .structure-text p { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 16px; }
+    .structure-text p { max-width: var(--measure); font-size: 16px; color: var(--text-secondary); line-height: 1.72; margin-bottom: 16px; }
     .structure-text strong { color: var(--white); font-weight: 500; }
     .structure-photo { width: 100%; aspect-ratio: 3/4; overflow: hidden; }
     .structure-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.8) saturate(0.9); }
 
     /* ── CHIFFRES CLÉS ── */
     #chiffres { padding: 80px 0; border-bottom: 1px solid var(--border); }
-    .chiffres-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-left: 1px solid var(--border); margin-top: 48px; }
-    .chiffre-cell { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 36px 28px; }
-    .chiffre-num { font-family: var(--font-title); font-size: clamp(36px, 5vw, 56px); font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-bottom: 8px; }
-    .chiffre-label { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.4; }
+
+
+
+
 
     /* ── BUREAU ── */
-    #bureau { padding: 100px 0; border-bottom: 1px solid var(--border); }
-    .bureau-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--border); border-left: 1px solid var(--border); margin-top: 48px; }
+    #bureau { padding: var(--section-space) 0; border-bottom: 1px solid var(--border); }
+    .bureau-roles { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--border); margin-top: 36px; }
     .bureau-role { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 36px 28px; }
     .bureau-role-title { font-family: var(--font-title); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
     .bureau-role-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
 
     /* ── PÔLES ── */
-    #poles { padding: 100px 0; border-bottom: 1px solid var(--border); }
+    #poles { padding: var(--section-space) 0; border-bottom: 1px solid var(--border); }
     .pole-section { padding: 56px 0; border-bottom: 1px solid var(--border); }
     .pole-section:last-child { border-bottom: none; }
     .pole-grid { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: start; }
@@ -65,15 +63,15 @@
     .pole-icon { width: 32px; height: 2px; background: var(--red); }
     .pole-content {}
     .pole-block { margin-bottom: 28px; }
-    .pole-block-title { font-family: var(--font-title); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); margin-bottom: 10px; }
+    .pole-block-title { font-family: var(--font-title); font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red-text); margin-bottom: 10px; }
     .pole-block p { font-size: 15px; color: var(--muted); line-height: 1.75; }
 
     /* ── TIMELINE ── */
-    #timeline { padding: 100px 0; }
+    #timeline { padding: var(--section-space) 0; }
     .timeline-items { margin-top: 48px; }
     .timeline-item { display: grid; grid-template-columns: 120px 1fr; gap: 32px; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .timeline-year { font-family: var(--font-title); font-size: 16px; font-weight: 700; color: var(--red); }
-    .timeline-desc { font-size: 15px; color: var(--muted); line-height: 1.6; }
+    .timeline-year { font-family: var(--font-title); font-size: 16px; font-weight: 700; color: var(--red-text); }
+    .timeline-desc { max-width: var(--measure); font-size: 16px; color: var(--text-secondary); line-height: 1.65; }
 
     /* ── GÉNÉRATIONS ──────────────────────────────── */
     /* Mosaïque photo asymétrique et emboîtée, une par génération. Une
@@ -81,7 +79,7 @@
        modifiant csv/generations.csv + csv/generation_images.csv (voir
        GUIDE-MISE-A-JOUR.md). Pas de lightbox ni de téléchargement ici,
        contrairement aux galeries d'événements. */
-    #generations { padding: 100px 0; border-bottom: 1px solid var(--border); }
+    #generations { padding: var(--section-space) 0; border-bottom: 1px solid var(--border); }
     .generation-block { margin-top: 56px; }
     .generation-block:first-child { margin-top: 48px; }
     .generation-block-header { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
@@ -98,9 +96,9 @@
     .generation-item.size-small { grid-column: span 2; grid-row: span 2; }
 
     @media (max-width: 900px) {
-      .page-hero-inner { flex-direction: column; align-items: flex-start; }
+
       .structure-grid { grid-template-columns: 1fr; }
-      .chiffres-grid { grid-template-columns: 1fr 1fr; }
+
       .bureau-roles { grid-template-columns: 1fr; }
       .pole-grid { grid-template-columns: 1fr; }
       .timeline-item { grid-template-columns: 80px 1fr; }
@@ -118,24 +116,25 @@
       .generation-item.size-small { grid-column: span 1; grid-row: span 1; }
     }
   </style>
-</meta></head>
+</meta><link href="edition.css" rel="stylesheet"/>
+<link href="chapters.css" rel="stylesheet"/>
+</head>
 <body>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-blob" id="cursorBlob"></div>
+<a class="skip-link" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 <!-- =====================================================
      NAVIGATION GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > navigation
      Modifier les libellés et liens dans data/site.js.
      Ne pas écrire les liens de menu directement ici.
-     ===================================================== --><nav data-render="nav" id="nav"></nav>
+     ===================================================== --><nav data-render="nav" id="nav" data-label-fr="Navigation principale" data-label-en="Main navigation"></nav>
+<main id="contenu" tabindex="-1">
 <div class="page-hero">
 <div class="container">
 <div class="page-hero-inner">
 <div>
-<div class="label-sm reveal">Since 1979</div>
-<h1 class="title-xl reveal" data-en="Our Story" data-fr="Notre histoire" style="transition-delay:0.05s;">Notre histoire</h1>
+<h1 class="title-xl" data-en="Our Story" data-fr="Notre histoire">Notre histoire</h1>
 </div>
-<p class="body-lg reveal" data-en="46 years of student history, 5 teams, 45 active members — the BDE that brings Dauphine to life." data-fr="46 ans d'histoire associative, 5 pôles, 45 membres actifs — le BDE qui fait vivre Dauphine." style="max-width:380px;transition-delay:0.1s;">
+<p class="body-lg" data-en="46 years of student history, 5 teams, 45 active members — the BDE that brings Dauphine to life." data-fr="46 ans d'histoire associative, 5 pôles, 45 membres actifs — le BDE qui fait vivre Dauphine." style="max-width:380px;">
           46 ans d'histoire associative, 5 pôles, 45 membres actifs — le BDE qui fait vivre Dauphine.
         </p>
 </div>
@@ -145,20 +144,20 @@
 <section id="structure">
 <div class="container">
 <div class="structure-grid">
-<div class="reveal">
-<div class="label-sm" data-en="Our Structure" data-fr="Notre structure">Notre structure</div>
-<h2 class="title-lg" data-en="The Association" data-fr="L'association" style="margin-bottom:32px;">L'association</h2>
-<div class="structure-text">
+<div class="structure-intro structure-text">
+<h2 class="title-lg" data-en="The Association" data-fr="L'association" >L'association</h2>
 <p data-en="What sets our association apart is its &lt;strong&gt;continuity&lt;/strong&gt;. Each year, the association reviews applications from Dauphine students wishing to join the BDE. After deliberation, the association decides on candidates based on their motivation and commitment to the projects." data-fr="La particularité de notre association réside dans sa &lt;strong&gt;durabilité&lt;/strong&gt;. Chaque année, l'association étudie les demandes d'admission de dauphinois souhaitant intégrer le BDE. Après concertation, l'association statue sur l'acceptation des candidats, en fonction de leur motivation et de leur désir de s'investir pour les projets.">La particularité de notre association réside dans sa <strong>durabilité</strong>. Chaque année, l'association étudie les demandes d'admission de dauphinois souhaitant intégrer le BDE. Après concertation, l'association statue sur l'acceptation des candidats, en fonction de leur motivation et de leur désir de s'investir pour les projets.</p>
+</div>
+<figure class="structure-visual">
+  <div class="structure-photo">
+    <img alt="Un groupe réuni au Gala Dauphine" src="uploads/gala-2026-338-strip.webp" width="1080" height="720" loading="lazy" decoding="async">
+  </div>
+  <figcaption data-en="The BDE Dauphine gala · 2026" data-fr="Gala du BDE Dauphine · 2026">Gala du BDE Dauphine · 2026</figcaption>
+</figure>
+<div class="structure-text structure-details">
 <p data-en="The &lt;strong&gt;20 new recruits&lt;/strong&gt; become members and join one of the 5 specialist teams: Communication, Events, Partnership, WEI, and DAD (formerly JACES). They are trained within their respective teams to eventually take over from their predecessors." data-fr="Les &lt;strong&gt;20 nouvelles recrues&lt;/strong&gt; deviennent alors bédéistes et intègrent l'un des 5 pôles constitutifs de l'association : Communication, Soirée, Partenariat, WEI, et DAD (ex-JACES). Ils sont formés selon leurs pôles respectifs, pour assurer à terme les missions de leurs prédécesseurs.">Les <strong>20 nouvelles recrues</strong> deviennent alors bédéistes et intègrent l'un des 5 pôles constitutifs de l'association : Communication, Soirée, Partenariat, WEI, et DAD (ex-JACES). Ils sont formés selon leurs pôles respectifs, pour assurer à terme les missions de leurs prédécesseurs.</p>
 <p data-en="Despite this specialisation, all &lt;strong&gt;45 active members&lt;/strong&gt; contribute to every project year-round — communications, staffing, outreach, logistics." data-fr="Malgré cette spécialisation, les &lt;strong&gt;45 membres actifs&lt;/strong&gt; travaillent sur tous les projets, tout au long de l'année — communication, staff, prise de contact, logistique.">Malgré cette spécialisation, les <strong>45 membres actifs</strong> travaillent sur tous les projets, tout au long de l'année — communication, staff, prise de contact, logistique.</p>
 <p data-en="After 2 years of active membership, most members become &lt;strong&gt;honorary members&lt;/strong&gt; (alumni) and join our extensive intergenerational network. The others stand for election to join the Board, as President, Vice-President or Treasurer." data-fr="Après 2 ans d'activité, la plupart des membres deviennent &lt;strong&gt;membres d'honneur&lt;/strong&gt; (« anciens ») et viennent agrandir notre large réseau intergénérationnel. Les autres actifs se présentent aux élections pour intégrer le Bureau, aux postes de Président, Vice-Président ou Trésorier.">Après 2 ans d'activité, la plupart des membres deviennent <strong>membres d'honneur</strong> (« anciens ») et viennent agrandir notre large réseau intergénérationnel. Les autres actifs se présentent aux élections pour intégrer le Bureau, aux postes de Président, Vice-Président ou Trésorier.</p>
-</div>
-</div>
-<div class="reveal" style="transition-delay:0.2s;">
-<div class="structure-photo">
-<img alt="Équipe BDE Dauphine" src="uploads/DSC04314-scaled.jpg" loading="lazy" decoding="async" />
-</div>
 </div>
 </div>
 </div>
@@ -166,28 +165,26 @@
 <!-- CHIFFRES -->
 <section id="chiffres">
 <div class="container">
-<div class="label-sm reveal" data-en="By the Numbers" data-fr="En quelques chiffres">En quelques chiffres</div>
-<h2 class="title-lg reveal" data-en="BDE Impact" data-fr="L'impact BDE" style="transition-delay:0.05s;">L'impact BDE</h2>
-<div class="chiffres-grid reveal" style="transition-delay:0.1s;">
-<div class="chiffre-cell"><div class="chiffre-num">1979</div><div class="chiffre-label" data-en="Founded" data-fr="Année de création">Année de création</div></div>
-<div class="chiffre-cell"><div class="chiffre-num">45</div><div class="chiffre-label" data-en="Active members" data-fr="Membres actifs">Membres actifs</div></div>
-<div class="chiffre-cell"><div class="chiffre-num">10k</div><div class="chiffre-label" data-en="Dauphine students" data-fr="Étudiants Dauphine">Étudiants Dauphine</div></div>
-<div class="chiffre-cell"><div class="chiffre-num">1500+</div><div class="chiffre-label" data-en="At Gala 2026" data-fr="Au Gala 2026">Au Gala 2026</div></div>
-<div class="chiffre-cell"><div class="chiffre-num">5</div><div class="chiffre-label" data-en="Specialist teams" data-fr="Pôles spécialisés">Pôles spécialisés</div></div>
-<div class="chiffre-cell"><div class="chiffre-num">700</div><div class="chiffre-label" data-en="WEI participants" data-fr="Participants WEI">Participants WEI</div></div>
-<div class="chiffre-cell"><div class="chiffre-num">30+</div><div class="chiffre-label" data-en="Nuit Dauphine editions" data-fr="Éditions Nuit Dauphine">Éditions Nuit Dauphine</div></div>
-<div class="chiffre-cell"><div class="chiffre-num">B013</div><div class="chiffre-label" data-en="Campus office" data-fr="Bureau campus">Bureau campus</div></div>
-</div>
+<h2 class="title-lg" data-en="The BDE in numbers" data-fr="L’impact du BDE en chiffres">L’impact du BDE en chiffres</h2>
+<dl class="history-facts">
+<div><dt data-en="Founded" data-fr="Année de création">Année de création</dt><dd>1979</dd></div>
+<div><dt data-en="Active members" data-fr="Membres actifs">Membres actifs</dt><dd>45</dd></div>
+<div><dt data-en="Dauphine students" data-fr="Étudiants Dauphine">Étudiants Dauphine</dt><dd>10k</dd></div>
+<div><dt data-en="At Gala 2026" data-fr="Au Gala 2026">Au Gala 2026</dt><dd>1500+</dd></div>
+<div><dt data-en="Specialist teams" data-fr="Pôles spécialisés">Pôles spécialisés</dt><dd>5</dd></div>
+<div><dt data-en="WEI participants" data-fr="Participants WEI">Participants WEI</dt><dd>700</dd></div>
+<div><dt data-en="Nuit Dauphine editions" data-fr="Éditions Nuit Dauphine">Éditions Nuit Dauphine</dt><dd>30+</dd></div>
+<div><dt data-en="Campus office" data-fr="Bureau campus">Bureau campus</dt><dd>B013</dd></div>
+</dl>
 </div>
 </section>
 <!-- BUREAU -->
 <section id="bureau">
 <div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="Governance" data-fr="Gouvernance">Gouvernance</div>
+<div>
 <h2 class="title-lg" data-en="The Board" data-fr="Le Bureau">Le Bureau</h2>
 </div>
-<div class="bureau-roles reveal" style="transition-delay:0.1s;">
+<div class="bureau-roles">
 <div class="bureau-role">
 <div class="bureau-role-title" data-en="President" data-fr="Président·e">Président·e</div>
 <div class="bureau-role-desc" data-en="Represents the association to the university, PSL administration and partners. Coordinates all activities and ensures the BDE's strategic vision." data-fr="Représente l'association auprès de l'université, de l'administration PSL et des partenaires. Coordonne l'ensemble des activités et garantit la vision stratégique du BDE.">Représente l'association auprès de l'université, de l'administration PSL et des partenaires. Coordonne l'ensemble des activités et garantit la vision stratégique du BDE.</div>
@@ -204,19 +201,18 @@
 </div>
 </section>
 <!-- PÔLES -->
-<section id="poles">
+<section id="poles" data-section-seam>
 <div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="Internal Organisation" data-fr="Organisation interne">Organisation interne</div>
+<div>
 <h2 class="title-lg" data-en="Our Teams" data-fr="Nos pôles" style="margin-bottom:16px;">Nos pôles</h2>
 <p class="body-lg" data-en="Each member joins one of 5 teams based on their skills and motivation. Find us in room B013." data-fr="Chaque bédéiste intègre l'un des 5 pôles selon ses compétences et sa motivation. Retrouve le BDE en B013." style="max-width:640px;">Chaque bédéiste intègre l'un des 5 pôles selon ses compétences et sa motivation. Retrouve le BDE en B013.</p>
 </div>
 <!-- Pôle Communication -->
-<div class="pole-section reveal">
+<div class="pole-section">
 <div class="pole-grid">
 <div class="pole-sidebar">
 <div class="pole-icon"></div>
-<div class="pole-name">Communication</div>
+<h3 class="pole-name">Communication</h3>
 <div class="pole-members">5 membres / génération</div>
 </div>
 <div class="pole-content">
@@ -236,11 +232,11 @@
 </div>
 </div>
 <!-- Pôle Soirée -->
-<div class="pole-section reveal">
+<div class="pole-section">
 <div class="pole-grid">
 <div class="pole-sidebar">
 <div class="pole-icon"></div>
-<div class="pole-name">Soirée</div>
+<h3 class="pole-name">Soirée</h3>
 <div class="pole-members">2 membres / génération</div>
 </div>
 <div class="pole-content">
@@ -260,11 +256,11 @@
 </div>
 </div>
 <!-- Pôle Partenariat -->
-<div class="pole-section reveal">
+<div class="pole-section">
 <div class="pole-grid">
 <div class="pole-sidebar">
 <div class="pole-icon"></div>
-<div class="pole-name">Partenariat</div>
+<h3 class="pole-name">Partenariat</h3>
 <div class="pole-members">5 membres / génération</div>
 </div>
 <div class="pole-content">
@@ -284,11 +280,11 @@
 </div>
 </div>
 <!-- Pôle WEI -->
-<div class="pole-section reveal">
+<div class="pole-section">
 <div class="pole-grid">
 <div class="pole-sidebar">
 <div class="pole-icon"></div>
-<div class="pole-name">WEI</div>
+<h3 class="pole-name">WEI</h3>
 <div class="pole-members">5 membres / génération</div>
 </div>
 <div class="pole-content">
@@ -312,11 +308,11 @@
      événement "prixmode" désactivé). Le rôle du pôle DAD n'est pas encore redéfini —
      ce bloc décrit toujours l'ancienne mission (organiser Prix Mode) et doit être
      mis à jour dès que la nouvelle mission du pôle est connue. -->
-<div class="pole-section reveal">
+<div class="pole-section">
 <div class="pole-grid">
 <div class="pole-sidebar">
 <div class="pole-icon"></div>
-<div class="pole-name">DAD / Prix Mode</div>
+<h3 class="pole-name">DAD / Prix Mode</h3>
 <div class="pole-members">4 membres / génération</div>
 </div>
 <div class="pole-content">
@@ -338,13 +334,12 @@
 </div>
 </section>
 <!-- TIMELINE -->
-<section id="timeline">
+<section id="timeline" data-section-seam>
 <div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="Timeline" data-fr="Chronologie">Chronologie</div>
-<h2 class="title-lg" data-en="Our History" data-fr="Notre histoire">Notre histoire</h2>
+<div>
+<h2 class="title-lg" data-en="Our history, year by year" data-fr="Notre histoire, année par année">Notre histoire, année par année</h2>
 </div>
-<div class="timeline-items reveal" style="transition-delay:0.1s;">
+<div class="timeline-items">
 <div class="timeline-item"><div class="timeline-year">1979</div><div class="timeline-desc">Création du Bureau des Étudiants de l'Université Paris Dauphine.</div></div>
 <div class="timeline-item"><div class="timeline-year">Années 90</div><div class="timeline-desc">Naissance de la Nuit Dauphine — soirée électro-house dans les clubs parisiens. Artistes comme Emmanuel Jal, Martin Solveig, Birdy Nam Nam et Esposito marqueront les éditions.</div></div>
 <div class="timeline-item"><div class="timeline-year">2010</div><div class="timeline-desc">Lancement des Dauphine Art Days, festival artistique et culturel sur le campus. Défilés, expo, concerts.</div></div>
@@ -356,11 +351,10 @@
 </div>
 </section>
 <!-- GÉNÉRATIONS -->
-<section id="generations">
+<section id="generations" data-section-seam>
 <div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="In Pictures" data-fr="En images">En images</div>
-<h2 class="title-lg" data-en="Our Generations" data-fr="Nos générations">Nos générations</h2>
+<div>
+<h2 class="title-lg" data-en="Our generations in pictures" data-fr="Nos générations en images">Nos générations en images</h2>
 </div>
 <!-- =====================================================
      MOSAÏQUE GÉNÉRATIONS AUTOMATIQUE
@@ -376,12 +370,13 @@
      FOOTER GÉNÉRÉ AUTOMATIQUEMENT
      Source : /data/site.js
      Modifier email, téléphone, année, réseaux sociaux dans data/site.js.
-     ===================================================== --><footer data-render="footer"></footer>
+     ===================================================== --></main>
+<footer data-render="footer"></footer>
 <!-- =====================================================
      MODAL BILLETTERIE GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > ticket
      Modifier le lien Shotgun dans data/site.js.
-     ===================================================== --><div class="modal-overlay" data-render="ticket-modal" id="ticketModal" onclick="closeModalOnBg(event)"></div>
+     ===================================================== --><dialog class="modal-overlay" data-render="ticket-modal" id="ticketModal" data-label-fr="Billetterie" data-label-en="Ticketing"></dialog>
 <!-- =====================================================
      AFFICHE DE L'ÉVÉNEMENT À VENIR — contenu généré par js/render.js
      Réglages : csv/config.csv (affiche_*) et csv/events.csv (colonnes AFFICHE *)
@@ -393,35 +388,11 @@
      Les fichiers /js/*.js transforment ces données en HTML.
      ===================================================== -->
 <script src="data/site.js"></script>
-<script src="data/sponsors.js"></script>
 <script src="data/events.js"></script>
-<script src="data/galleries.js"></script>
 <script src="data/generations.js"></script>
-<script src="data/artists.js"></script>
-<script src="data/pages.js"></script>
-<script src="data/legal.js"></script>
 <script src="js/components.js"></script>
 <script src="js/render.js"></script>
 <script src="js/main.js"></script>
 <script src="js/affiche.js"></script>
-<script>
-    const dot=document.getElementById('cursorDot'),blob=document.getElementById('cursorBlob');let mx=0,my=0,bx=0,by=0;
-    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-    function ab(){bx+=(mx-bx)*0.07;by+=(my-by)*0.07;blob.style.left=bx+'px';blob.style.top=by+'px';requestAnimationFrame(ab);}ab();
-    const nav=document.getElementById('nav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
-    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:0.08,rootMargin:'0px 0px -32px 0px'});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-    function toggleNav(){const b=document.getElementById('navBurger'),l=document.getElementById('navLinks');b.classList.toggle('open');l.classList.toggle('open');document.body.style.overflow=l.classList.contains('open')?'hidden':'';}
-    document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');document.getElementById('navBurger').classList.remove('open');document.body.style.overflow='';}));
-    const modal=document.getElementById('ticketModal');
-    function openModal(e){if(e)e.preventDefault();modal.classList.add('open');document.body.style.overflow='hidden';}
-    function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
-    function closeModalOnBg(e){if(e.target===modal)closeModal();}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-    const LANG_KEY='bde-lang';
-    function applyLang(lang){document.documentElement.lang=lang;const b=document.getElementById('langToggle');if(b)b.textContent=lang==='en'?'FR':'EN';document.querySelectorAll('[data-fr]').forEach(el=>{el.innerHTML=lang==='en'?el.dataset.en:el.dataset.fr;});localStorage.setItem(LANG_KEY,lang);}
-    function toggleLang(){applyLang(document.documentElement.lang==='fr'?'en':'fr');}
-    (function(){const s=localStorage.getItem(LANG_KEY);if(s){applyLang(s);return;}if(!(navigator.language||'fr').toLowerCase().startsWith('fr'))applyLang('en');})();
-  </script>
 </body>
 </html>

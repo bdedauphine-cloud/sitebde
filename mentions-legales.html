@@ -331,24 +331,24 @@
   }
 }
   </style>
-</meta></head>
+</meta><link href="edition.css" rel="stylesheet"/>
+</head>
 <body>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-blob" id="cursorBlob"></div>
+<a class="skip-link" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 <!-- =====================================================
      NAVIGATION GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > navigation
      Modifier les libellés et liens dans data/site.js.
      Ne pas écrire les liens de menu directement ici.
-     ===================================================== --><nav data-render="nav" id="nav"></nav>
+     ===================================================== --><nav data-render="nav" id="nav" data-label-fr="Navigation principale" data-label-en="Main navigation"></nav>
+<main id="contenu" tabindex="-1">
 <div class="ml-hero">
 <div class="container">
 <div class="ml-hero-inner">
 <div>
-<div class="label-sm reveal">Transparence &amp; Conformité</div>
-<h1 class="title-xl reveal" style="transition-delay:0.05s;">Mentions légales</h1>
+<h1 class="title-xl">Mentions légales</h1>
 </div>
-<p class="body-lg reveal" style="max-width:380px; transition-delay:0.1s;">
+<p class="body-lg" style="max-width:380px;">
           Informations légales, politique de confidentialité et vos droits RGPD concernant ce site.
         </p>
 </div>
@@ -415,11 +415,11 @@
 <p>
           Le responsable du traitement des données personnelles est le <strong>BDE Dauphine</strong>, association loi 1901, dont le siège est sis Place du Maréchal de Lattre de Tassigny, 75116 Paris. Contact : <a href="mailto:bdedauphine@gmail.com">bdedauphine@gmail.com</a>.
         </p>
-<h3>5.2 Données collectées et finalités</h3>
+<h3 id="legal-data-title">5.2 Données collectées et finalités</h3>
 <p>
           Conformément au principe de <strong>minimisation des données</strong> (art. 5 RGPD), nous ne collectons que le strict nécessaire au fonctionnement du site et à la réponse à vos demandes.
         </p>
-<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+<div class="legal-table-region" tabindex="0" role="region" aria-labelledby="legal-data-title">
 <table class="legal-table">
 <thead>
 <tr>
@@ -521,12 +521,13 @@
      FOOTER GÉNÉRÉ AUTOMATIQUEMENT
      Source : /data/site.js
      Modifier email, téléphone, année, réseaux sociaux dans data/site.js.
-     ===================================================== --><footer data-render="footer"></footer>
+     ===================================================== --></main>
+<footer data-render="footer"></footer>
 <!-- =====================================================
      MODAL BILLETTERIE GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > ticket
      Modifier le lien Shotgun dans data/site.js.
-     ===================================================== --><div class="modal-overlay" data-render="ticket-modal" id="ticketModal" onclick="closeModalOnBg(event)"></div>
+     ===================================================== --><dialog class="modal-overlay" data-render="ticket-modal" id="ticketModal" data-label-fr="Billetterie" data-label-en="Ticketing"></dialog>
 <!-- =====================================================
      AFFICHE DE L'ÉVÉNEMENT À VENIR — contenu généré par js/render.js
      Réglages : csv/config.csv (affiche_*) et csv/events.csv (colonnes AFFICHE *)
@@ -538,34 +539,12 @@
      Les fichiers /js/*.js transforment ces données en HTML.
      ===================================================== -->
 <script src="data/site.js"></script>
-<script src="data/sponsors.js"></script>
 <script src="data/events.js"></script>
-<script src="data/galleries.js"></script>
-<script src="data/generations.js"></script>
-<script src="data/artists.js"></script>
-<script src="data/pages.js"></script>
-<script src="data/legal.js"></script>
 <script src="js/components.js"></script>
 <script src="js/render.js"></script>
 <script src="js/main.js"></script>
 <script src="js/affiche.js"></script>
 <script>
-    const dot=document.getElementById('cursorDot'),blob=document.getElementById('cursorBlob');
-    let mx=0,my=0,bx=0,by=0;
-    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-    function ab(){bx+=(mx-bx)*0.07;by+=(my-by)*0.07;blob.style.left=bx+'px';blob.style.top=by+'px';requestAnimationFrame(ab);}ab();
-    const nav=document.getElementById('nav');
-    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
-    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:0.08});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-    function toggleNav(){const b=document.getElementById('navBurger'),l=document.getElementById('navLinks');b.classList.toggle('open');l.classList.toggle('open');document.body.style.overflow=l.classList.contains('open')?'hidden':'';}
-    document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');document.getElementById('navBurger').classList.remove('open');document.body.style.overflow='';}));
-    const modal=document.getElementById('ticketModal');
-    function openModal(e){if(e)e.preventDefault();modal.classList.add('open');document.body.style.overflow='hidden';}
-    function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
-    function closeModalOnBg(e){if(e.target===modal)closeModal();}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-
 (() => {
   const trigger = document.querySelector('.secret-name');
   if (!trigger) return;
@@ -869,7 +848,6 @@ launchRocket(cx + width * .22, cx + width * .20, cy - height * .08, '#ffffff', 2
     }
   });
 })();
-
-  </script>
+</script>
 </body>
 </html>

@@ -20,6 +20,7 @@ window.BDE_SITE = {
   "footerDescriptionEn": "Student Union of Paris Dauphine-PSL University — Non-profit association. Student life since 1979.",
   "instagramUrl": "https://www.instagram.com/bdedauphine/",
   "instagramLabel": "Instagram @bdedauphine",
+  "linkedinUrl": "https://www.linkedin.com/company/bdedauphine/",
   "nuitsInstagramUrl": "https://www.instagram.com/lesnuitsdauphine/",
   "nuitsInstagramLabel": "@lesnuitsdauphine",
   "tiktokUrl": "https://www.tiktok.com/@bdedauphine",

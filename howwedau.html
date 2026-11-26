@@ -46,7 +46,7 @@
     .hwd-hero-bg img {
       width: 100%; height: 100%;
       object-fit: cover;
-      filter: brightness(0.35) saturate(0.7);
+      filter: brightness(0.46) saturate(0.8);
     }
     .hwd-hero-bg::after {
       content: '';
@@ -112,13 +112,12 @@
       letter-spacing: 0.08em;
       color: var(--muted);
       text-decoration: none;
-      cursor: none;
       transition: color 0.2s;
     }
     .hwd-socials a:hover { color: var(--white); }
 
     /* ── IDENTITY ── */
-    #hwd-identity { padding: 100px 0; border-bottom: 1px solid var(--border); }
+    #hwd-identity { padding: var(--section-space) 0; border-bottom: 1px solid var(--border); }
     .hwd-identity-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -174,7 +173,7 @@
     }
 
     /* ── ARTIST LINEUP ── */
-    #hwd-lineup { padding: 100px 0; border-bottom: 1px solid var(--border); }
+    #hwd-lineup { padding: var(--section-space) 0; border-bottom: 1px solid var(--border); }
     .hwd-lineup-intro {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -183,7 +182,7 @@
     }
     .hwd-lineup-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1.25fr 1fr .9fr;
       gap: 0;
       border-top: 1px solid var(--border);
       border-left: 1px solid var(--border);
@@ -245,7 +244,7 @@
       text-transform: uppercase;
       padding: 4px 10px;
       border: 1px solid var(--red);
-      color: var(--red);
+      color: var(--red-text);
     }
     /* Text-only artist row for older editions */
     .hwd-artist-row {
@@ -276,7 +275,7 @@
     }
 
     /* ── GALERIE ── */
-    #hwd-galerie { padding: 100px 0; }
+    #hwd-galerie { padding: var(--section-space) 0; }
     .hwd-galerie-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -342,48 +341,47 @@
       .hwd-lineup-grid { grid-template-columns: 1fr; }
     }
   </style>
-</meta></head>
+</meta><link href="edition.css" rel="stylesheet"/>
+</head>
 <body>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-blob" id="cursorBlob"></div>
+<a class="skip-link" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 <!-- =====================================================
      NAVIGATION GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > navigation
      Modifier les libellés et liens dans data/site.js.
      Ne pas écrire les liens de menu directement ici.
-     ===================================================== --><nav data-render="nav" id="nav"></nav>
+     ===================================================== --><nav data-render="nav" id="nav" data-label-fr="Navigation principale" data-label-en="Main navigation"></nav>
+<main id="contenu" tabindex="-1">
 <!-- HERO -->
-<div class="hwd-hero">
+<div class="hwd-hero show-hero show-hero--flow">
 <div class="hwd-hero-bg">
 <img alt="How We Dau — Gazo 2026" src="uploads/cap-145216.png" decoding="async" />
 </div>
 <div class="hwd-hero-content">
-<div class="label-sm reveal" data-en="Flagship Party · BDE Dauphine" data-fr="Soirée flagship · BDE Dauphine" style="margin-bottom:20px;">Soirée flagship · BDE Dauphine</div>
-<div class="hwd-hero-title reveal" style="transition-delay:0.05s;">
-        How<br/>We<br/><span class="outline">Dau</span>
-</div>
-<div class="hwd-hero-meta reveal" style="transition-delay:0.1s;">
+<h1 class="hwd-hero-title">
+        How <br class="hwd-hero-break"/>We<br/><span class="outline">Dau</span>
+</h1>
+<div class="hwd-hero-meta">
 <p class="hwd-hero-desc" data-en="The defining rap showcase at Dauphine. Major artists from the French scene, a packed venue — every edition becomes a legend." data-fr="Le showcase rap de référence à Dauphine. Des artistes majeurs de la scène française, une salle qui explose — chaque édition devient une légende.">Le showcase rap de référence à Dauphine. Des artistes majeurs de la scène française, une salle qui explose — chaque édition devient une légende.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap;">
-<a class="btn" data-en="View gallery →" data-fr="Voir la galerie →" href="galerie-howwedau.html">Voir la galerie →</a>
+<a class="btn btn-red" data-en="View gallery" data-fr="Voir la galerie" href="galerie-howwedau.html">Voir la galerie</a>
 <a class="btn" data-en="All artists" data-fr="Tous les artistes" href="#hwd-lineup">Tous les artistes</a>
 </div>
 </div>
 </div>
-<div class="hwd-scroll-bar reveal">
+</div>
+<div class="hwd-scroll-bar">
 <span class="hwd-scroll-label">How We Dau · BDE Dauphine</span>
 <div class="hwd-socials">
 <a href="https://www.instagram.com/bdedauphine/" target="_blank">@bdedauphine</a>
 <a href="https://www.instagram.com/lesnuitsdauphine/" target="_blank">@lesnuitsdauphine</a>
 </div>
 </div>
-</div>
 <!-- IDENTITY -->
 <section id="hwd-identity">
 <div class="container">
 <div class="hwd-identity-grid">
-<div class="reveal">
-<div class="label-sm" data-en="About" data-fr="À propos">À propos</div>
+<div>
 <h2 class="title-lg" data-en="The Event" data-fr="L'événement" style="margin-bottom:28px;">L'événement</h2>
 <div class="hwd-identity-text">
 <p data-en="How We Dau is &lt;strong&gt;the BDE Dauphine's showcase party&lt;/strong&gt; — a unique format bringing thousands of students together around major French rap artists, in an intimate and exclusive setting." data-fr="How We Dau est &lt;strong&gt;la soirée showcase du BDE Dauphine&lt;/strong&gt; — un format unique qui réunit des milliers d'étudiants autour d'artistes majeurs de la scène rap française, dans un cadre intimiste et exclusif.">How We Dau est <strong>la soirée showcase du BDE Dauphine</strong> — un format unique qui réunit des milliers d'étudiants autour d'artistes majeurs de la scène rap française, dans un cadre intimiste et exclusif.</p>
@@ -391,10 +389,10 @@
 <p data-en="From &lt;strong&gt;Gazo to Gims&lt;/strong&gt;, through SCH, Laylow, PLK or Djadja &amp; Dinaz — How We Dau has established itself as one of Paris's must-see student events." data-fr="De &lt;strong&gt;Gazo à Gims&lt;/strong&gt;, en passant par SCH, Laylow, PLK ou Djadja &amp; Dinaz — How We Dau s'est imposé comme l'un des événements étudiants incontournables de Paris.">De <strong>Gazo à Gims</strong>, en passant par SCH, Laylow, PLK ou Djadja &amp; Dinaz — How We Dau s'est imposé comme l'un des événements étudiants incontournables de Paris.</p>
 </div>
 <div style="margin-top:32px;">
-<a class="btn" data-en="Event Partnership →" data-fr="Partenariat événement →" href="partenaires.html">Partenariat événement →</a>
+<a class="btn" data-en="Event Partnership →" data-fr="Partenariat événement" href="partenaires.html">Partenariat événement</a>
 </div>
 </div>
-<div class="reveal" style="transition-delay:0.15s;">
+<div>
 <div class="hwd-identity-stats">
 <div class="hwd-stat">
 <div class="hwd-stat-num">2015</div>
@@ -418,21 +416,20 @@
 </div>
 </section>
 <!-- PHOTO PLEINE LARGEUR -->
-<div class="hwd-photo-full reveal">
+<div class="hwd-photo-full">
 <img alt="How We Dau — ambiance" src="uploads/DSC05863-scaled.jpg" loading="lazy" decoding="async" />
 </div>
 <!-- LINEUP -->
-<section id="hwd-lineup">
+<section id="hwd-lineup" data-section-seam>
 <div class="container">
-<div class="hwd-lineup-intro reveal">
+<div class="hwd-lineup-intro">
 <div>
-<div class="label-sm" data-en="Lineup" data-fr="Programmation">Programmation</div>
 <h2 class="title-lg" data-en="The Artists" data-fr="Les artistes">Les artistes</h2>
 </div>
 <p class="body-lg" data-en="Exclusive showcases for the Dauphine community — artists who have shaped French rap history, invited to perform in an intimate and unique format." data-fr="Des showcases exclusifs pour la communauté Dauphine — des artistes qui font l'histoire du rap français, invités à se produire dans un format intime et unique." style="padding-top:8px;">Des showcases exclusifs pour la communauté Dauphine — des artistes qui font l'histoire du rap français, invités à se produire dans un format intime et unique.</p>
 </div>
 <!-- Photo cards: éditions récentes -->
-<div class="hwd-lineup-grid reveal" style="transition-delay:0.1s;">
+<div class="hwd-lineup-grid">
 <div class="hwd-artist-cell">
 <img alt="Gazo" src="uploads/cap-145216.png" loading="lazy" decoding="async" />
 <div class="hwd-artist-overlay"></div>
@@ -440,7 +437,7 @@
 <div class="hwd-artist-year">2026 · How We Dau</div>
 <div class="hwd-artist-name">Gazo</div>
 <div class="hwd-artist-desc" data-en="Exclusive Showcase · Paris Dauphine" data-fr="Showcase exclusif · Paris Dauphine">Showcase exclusif · Paris Dauphine</div>
-<div class="hwd-artist-badge" data-en="Latest Edition" data-fr="Dernière édition">Dernière édition</div>
+
 </div>
 </div>
 <div class="hwd-artist-cell">
@@ -490,8 +487,8 @@
 </div>
 </div>
 <!-- Text rows: older editions -->
-<div class="reveal" style="margin-top:64px;">
-<div class="label-sm" data-en="Previous Editions" data-fr="Éditions précédentes" style="margin-bottom:24px;">Éditions précédentes</div>
+<div style="margin-top:64px;">
+<h3 class="title-md" data-en="Previous Editions" data-fr="Éditions précédentes" style="margin-bottom:24px;">Éditions précédentes</h3>
 <div class="hwd-artist-row">
 <div class="hwd-artist-row-num">~2020</div>
 <div class="hwd-artist-row-name">Koba LaD</div>
@@ -511,13 +508,12 @@
 </div>
 </section>
 <!-- GALERIE -->
-<section id="hwd-galerie">
+<section id="hwd-galerie" data-section-seam>
 <div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="Gallery" data-fr="Galerie">Galerie</div>
+<div>
 <h2 class="title-lg" data-en="Photos" data-fr="Photos">Photos</h2>
 </div>
-<div class="hwd-galerie-grid reveal" style="transition-delay:0.1s;">
+<div class="hwd-galerie-grid">
 <div class="hwd-gal-item"><img alt="" src="uploads/DSC05863-scaled.jpg" loading="lazy" decoding="async" /></div>
 <div class="hwd-gal-item"><img alt="" src="uploads/DSC06115-scaled.jpg" loading="lazy" decoding="async" /></div>
 <div class="hwd-gal-item"><img alt="" src="uploads/DSC06186-scaled.jpg" loading="lazy" decoding="async" /></div>
@@ -528,20 +524,20 @@
 <div class="hwd-gal-item"><img alt="" src="uploads/DSC04743-scaled.jpg" loading="lazy" decoding="async" /></div>
 </div>
 <div style="margin-top:40px;text-align:center;">
-<a class="btn btn-red" data-en="View the full gallery →" data-fr="Voir toute la galerie →" href="galerie-howwedau.html">Voir toute la galerie →</a>
+<a class="btn btn-red" data-en="View the full gallery" data-fr="Voir toute la galerie" href="galerie-howwedau.html">Voir toute la galerie</a>
 </div>
 </div>
 </section>
 <!-- CTA -->
 <section id="hwd-cta">
 <div class="container">
-<div class="hwd-cta-inner reveal">
+<div class="hwd-cta-inner">
 <div class="hwd-cta-text">
 <h2 data-en="Follow How We Dau" data-fr="Suivre How We Dau">Suivre How We Dau</h2>
 <p data-en="Announcements, lineup, pre-sales — all the news on Instagram." data-fr="Annonces, programmation, préventes — toute l'actu sur Instagram.">Annonces, programmation, préventes — toute l'actu sur Instagram.</p>
 </div>
 <div class="hwd-cta-btns">
-<a class="btn btn-red" href="https://www.instagram.com/bdedauphine/" target="_blank">@bdedauphine →</a>
+<a class="btn btn-red" href="https://www.instagram.com/bdedauphine/" target="_blank">@bdedauphine</a>
 <a class="btn" data-en="Contact us" data-fr="Nous contacter" href="index.html#contact">Nous contacter</a>
 </div>
 </div>
@@ -551,12 +547,13 @@
      FOOTER GÉNÉRÉ AUTOMATIQUEMENT
      Source : /data/site.js
      Modifier email, téléphone, année, réseaux sociaux dans data/site.js.
-     ===================================================== --><footer data-render="footer"></footer>
+     ===================================================== --></main>
+<footer data-render="footer"></footer>
 <!-- =====================================================
      MODAL BILLETTERIE GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > ticket
      Modifier le lien Shotgun dans data/site.js.
-     ===================================================== --><div class="modal-overlay" data-render="ticket-modal" id="ticketModal" onclick="closeModalOnBg(event)"></div>
+     ===================================================== --><dialog class="modal-overlay" data-render="ticket-modal" id="ticketModal" data-label-fr="Billetterie" data-label-en="Ticketing"></dialog>
 <!-- =====================================================
      AFFICHE DE L'ÉVÉNEMENT À VENIR — contenu généré par js/render.js
      Réglages : csv/config.csv (affiche_*) et csv/events.csv (colonnes AFFICHE *)
@@ -568,38 +565,10 @@
      Les fichiers /js/*.js transforment ces données en HTML.
      ===================================================== -->
 <script src="data/site.js"></script>
-<script src="data/sponsors.js"></script>
 <script src="data/events.js"></script>
-<script src="data/galleries.js"></script>
-<script src="data/generations.js"></script>
-<script src="data/artists.js"></script>
-<script src="data/pages.js"></script>
-<script src="data/legal.js"></script>
 <script src="js/components.js"></script>
 <script src="js/render.js"></script>
 <script src="js/main.js"></script>
 <script src="js/affiche.js"></script>
-<script>
-    const dot=document.getElementById('cursorDot'),blob=document.getElementById('cursorBlob');
-    let mx=0,my=0,bx=0,by=0;
-    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-    function ab(){bx+=(mx-bx)*0.07;by+=(my-by)*0.07;blob.style.left=bx+'px';blob.style.top=by+'px';requestAnimationFrame(ab);}ab();
-    const nav=document.getElementById('nav');
-    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
-    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:0.08});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-    function toggleNav(){const b=document.getElementById('navBurger'),l=document.getElementById('navLinks');b.classList.toggle('open');l.classList.toggle('open');document.body.style.overflow=l.classList.contains('open')?'hidden':'';}
-    document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');document.getElementById('navBurger').classList.remove('open');document.body.style.overflow='';}));
-    const modal=document.getElementById('ticketModal');
-    function openModal(e){if(e)e.preventDefault();modal.classList.add('open');document.body.style.overflow='hidden';}
-    function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
-    function closeModalOnBg(e){if(e.target===modal)closeModal();}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-    // Langue FR/EN
-    const LANG_KEY='bde-lang';
-    function applyLang(lang){document.documentElement.lang=lang;const b=document.getElementById('langToggle');if(b)b.textContent=lang==='en'?'FR':'EN';document.querySelectorAll('[data-fr]').forEach(el=>{el.innerHTML=lang==='en'?el.dataset.en:el.dataset.fr;});localStorage.setItem(LANG_KEY,lang);}
-    function toggleLang(){applyLang(document.documentElement.lang==='fr'?'en':'fr');}
-    (function(){const s=localStorage.getItem(LANG_KEY);if(s){applyLang(s);return;}if(!(navigator.language||'fr').toLowerCase().startsWith('fr'))applyLang('en');})();
-  </script>
 </body>
 </html>

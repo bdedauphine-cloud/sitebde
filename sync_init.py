@@ -78,6 +78,7 @@ def main():
         ["footerDescriptionEn",   s(site.get("footerDescriptionEn")),    "Texte de présentation affiché dans le footer en anglais"],
         ["instagramUrl",          s(site.get("instagramUrl")),           "Lien Instagram BDE — bouton dans le footer et page Contact"],
         ["instagramLabel",        s(site.get("instagramLabel")),         "Texte affiché pour le lien Instagram BDE"],
+        ["linkedinUrl",            s(site.get("linkedinUrl")),            "Lien LinkedIn officiel du BDE"],
         ["nuitsInstagramUrl",     s(site.get("nuitsInstagramUrl")),      "Lien Instagram Nuits Dauphine — affiché sur la page Notre Label"],
         ["nuitsInstagramLabel",   s(site.get("nuitsInstagramLabel")),    "Texte affiché pour le lien Instagram Nuits"],
         ["tiktokUrl",             s(site.get("tiktokUrl")),              "Lien TikTok — bouton dans le footer et page Contact"],

@@ -233,25 +233,18 @@ meta
 
 ## Dates et statuts des événements
 
-Chaque événement peut afficher une date ou un statut sur la homepage.
+Les dates confirmées des événements à venir s’affichent en rouge sur le programme d’accueil et les fiches d’événement. Les dates déjà écoulées ou communiquées sans date technique gardent la couleur du texte secondaire. L’annonce et la billetterie réutilisent ces données pour l’événement sélectionné. Le statut s’affiche à côté de la date. « Passée » et sa traduction restent bleues même si une couleur manuelle a été renseignée.
 
-Dans `data/events.js`, utiliser les champs :
+Dans `csv/events.csv` (puis `python sync.py`), ou dans `data/events.js` :
 
-- `date` : date technique au format `YYYY-MM-DD` si elle est connue ;
-- `dateLabel.fr` : date affichée en français ;
-- `dateLabel.en` : date affichée en anglais ;
-- `statusLabel.fr` : statut personnalisé en français ;
-- `statusLabel.en` : statut personnalisé en anglais ;
-- `statusColor` : couleur optionnelle du statut ;
-- `showStatusWithDate` : option facultative pour afficher exceptionnellement un statut et une date ensemble.
+- `date` / DATE (AAAA-MM-JJ) sert au tri et à la sélection automatique. Le site la met en forme si aucun libellé n’est saisi ;
+- `dateLabel.fr` et `dateLabel.en` / DATE FR et DATE EN permettent de préciser la date ou une plage de dates ;
+- `statusLabel.fr` et `statusLabel.en` / STATUT FR et STATUT EN permettent d’ajouter un statut manuel. En leur absence, une date écoulée déclenche le statut « Passée » ;
+- `statusColor` / COULEUR STATUT accepte `red` pour un autre statut prioritaire.
 
-Priorité d’affichage sur la homepage :
+Sur l’accueil, le bloc **Prochain événement** choisit l’événement visible le plus proche dès qu’une date à venir est saisie. Le compte à rebours utilise `AFFICHE JOURS AVANT` s’il est renseigné, puis le délai commun `affiche_daysBefore`. Le bloc peut aussi proposer la billetterie et le dossier renseignés sur l’événement. Il prend l’affiche si elle existe, sinon la photo de l’événement. Le réglage du popup contrôle le popup séparément.
 
-1. si `showStatusWithDate: true` et qu’un statut + une date existent, afficher les deux ensemble ;
-2. `statusLabel`
-3. `dateLabel`
-4. `date`
-5. fallback automatique `À venir` / `Coming soon`
+Quand la date est inconnue, l’accueil affiche « Date à annoncer ». Les fiches sans date ni statut omettent cette ligne.
 
 Exemple avec date connue :
 
@@ -280,8 +273,7 @@ statusLabel: {
   fr: "En vente",
   en: "On sale"
 },
-statusColor: "red",
-showStatusWithDate: true
+statusColor: "red"
 ```
 
 La homepage affiche alors : `En vente · 12 février 2026` / `On sale · February 12, 2026`.
@@ -332,7 +324,7 @@ Pour afficher un statut en rouge, mettre :
 statusColor: "red"
 ```
 
-Ne pas mettre de couleur directement dans le HTML : la couleur rouge est gérée automatiquement par la classe CSS `.event-date--red`.
+Les couleurs du calendrier sont définies dans `edition.css`.
 
 ---
 

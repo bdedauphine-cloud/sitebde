@@ -12,7 +12,7 @@
 <link href="site.webmanifest" rel="manifest"/>
 <meta content="#050608" name="theme-color"/>
 <title>Les Nuits Dauphine — Label événementiel · BDE Dauphine-PSL</title>
-<meta content="Les Nuits Dauphine — le label événementiel du BDE Dauphine. Soirées électro, showcases exclusifs, 5+ événements par an dans les meilleures salles de Paris." name="description"/>
+<meta content="Les Nuits Dauphine — le label événementiel du BDE Dauphine. Soirées électro et showcases exclusifs dans des salles parisiennes." name="description"/>
 <meta content="index, follow" name="robots">
 <link href="https://bdedauphine.fr/nuits.html" rel="canonical"/>
 <!-- Social preview -->
@@ -46,7 +46,7 @@
     .nuits-hero-bg img {
       width: 100%; height: 100%;
       object-fit: cover;
-      filter: brightness(0.4) saturate(0.7);
+      filter: brightness(0.48) saturate(0.8);
     }
     .nuits-hero-bg::after {
       content: '';
@@ -112,13 +112,12 @@
       letter-spacing: 0.08em;
       color: var(--muted);
       text-decoration: none;
-      cursor: none;
       transition: color 0.2s;
     }
     .nuits-socials a:hover { color: var(--white); }
 
     /* ── IDENTITY ── */
-    #identity { padding: 100px 0; border-bottom: 1px solid var(--border); }
+    #identity { padding: var(--section-space) 0; border-bottom: 1px solid var(--border); }
     .identity-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -174,10 +173,10 @@
     }
 
     /* ── SOIRÉES ── */
-    #soirees { padding: 100px 0; border-bottom: 1px solid var(--border); }
+    #soirees { padding: var(--section-space) 0; border-bottom: 1px solid var(--border); }
     .soirees-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1.3fr .95fr .95fr;
       gap: 0;
       border-top: 1px solid var(--border);
       border-left: 1px solid var(--border);
@@ -213,7 +212,7 @@
     .soiree-meta { font-size: 13px; color: var(--muted); line-height: 1.55; }
 
     /* ── SHOWCASES ── */
-    #showcases-nuits { padding: 100px 0; border-bottom: 1px solid var(--border); }
+    #showcases-nuits { padding: var(--section-space) 0; border-bottom: 1px solid var(--border); }
     .showcases-nuits-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -267,7 +266,7 @@
     }
 
     /* ── GALERIE ── */
-    #galerie-nuits { padding: 100px 0; }
+    #galerie-nuits { padding: var(--section-space) 0; }
     .galerie-masonry {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -330,48 +329,42 @@
       .insta-cta-btns { flex-wrap: wrap; }
     }
   </style>
-</meta></head>
+</meta><link href="edition.css" rel="stylesheet"/>
+<link href="chapters.css" rel="stylesheet"/>
+</head>
 <body>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-blob" id="cursorBlob"></div>
+<a class="skip-link" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 <!-- =====================================================
      NAVIGATION GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > navigation
      Modifier les libellés et liens dans data/site.js.
      Ne pas écrire les liens de menu directement ici.
-     ===================================================== --><nav data-render="nav" id="nav"></nav>
+     ===================================================== --><nav data-render="nav" id="nav" data-label-fr="Navigation principale" data-label-en="Main navigation"></nav>
+<main id="contenu" tabindex="-1">
 <!-- HERO -->
-<div class="page-hero">
+<section class="page-hero show-hero show-hero--flow label-hero" aria-labelledby="label-title">
 <div class="nuits-hero-bg">
 <img alt="Les Nuits Dauphine" src="uploads/cap-145216.png" decoding="async" />
 </div>
 <div class="nuits-hero-content">
-<div class="label-sm reveal" data-en="Event Label · BDE Dauphine" data-fr="Label événementiel · BDE Dauphine" style="margin-bottom:20px;">Label événementiel · BDE Dauphine</div>
-<div class="nuits-hero-title reveal" style="transition-delay:0.05s;">
+<h1 class="nuits-hero-title" id="label-title">
         Les<br/>Nuits<br/><span class="outline">Dauphine</span>
-</div>
-<div class="nuits-hero-meta reveal" style="transition-delay:0.1s;">
+</h1>
+<div class="nuits-hero-meta">
 <p class="nuits-hero-desc" data-en="The BDE's music and nightlife label. A demanding lineup. Exceptional venues. The soul of Dauphine." data-fr="Le label musical et festif du BDE. Une programmation exigeante. Des lieux d'exception. L'âme de Dauphine.">Le label musical et festif du BDE. Une programmation exigeante. Des lieux d'exception. L'âme de Dauphine.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;">
-<a class="btn" href="https://www.instagram.com/lesnuitsdauphine/" target="_blank">@lesnuitsdauphine →</a>
-<a class="btn" href="#showcases-nuits">Showcases</a>
+<div class="label-hero-actions">
+<a class="partner-main-link" href="#soirees" data-fr="Explorer les soirées" data-en="Explore our events">Explorer les soirées</a>
+<a class="btn" href="https://www.instagram.com/lesnuitsdauphine/" target="_blank" rel="noopener">@lesnuitsdauphine</a>
 </div>
 </div>
 </div>
-<div class="nuits-scroll-bar reveal">
-<span class="nuits-scroll-bar-label">Label · Les Nuits Dauphine</span>
-<div class="nuits-socials">
-<a href="https://www.instagram.com/lesnuitsdauphine/" target="_blank">@lesnuitsdauphine</a>
-<a href="https://www.instagram.com/bdedauphine/" target="_blank">@bdedauphine</a>
-</div>
-</div>
-</div>
+</section>
+<nav class="chapter-nav" data-label-fr="Sections des Nuits Dauphine" data-label-en="Les Nuits Dauphine sections"><div class="container chapter-nav-inner"><a href="#identity" data-fr="Le label" data-en="The label">Le label</a><a href="#soirees" data-fr="Les soirées" data-en="Events">Les soirées</a><a href="#showcases-nuits" data-fr="Showcases" data-en="Showcases">Showcases</a><a href="#galerie-nuits" data-fr="Photos" data-en="Photos">Photos</a></div></nav>
 <!-- IDENTITY -->
 <section id="identity">
 <div class="container">
 <div class="identity-grid">
-<div class="reveal">
-<div class="label-sm" data-en="About" data-fr="À propos">À propos</div>
+<div>
 <h2 class="title-lg" data-en="The Label" data-fr="Le label" style="margin-bottom:28px;">Le label</h2>
 <div class="identity-text">
 <p data-en="Les Nuits Dauphine is the &lt;strong&gt;BDE's event label&lt;/strong&gt; — a structure dedicated to musical programming and quality party organization for the Dauphine community and beyond." data-fr="Les Nuits Dauphine est le &lt;strong&gt;label événementiel du BDE&lt;/strong&gt; — une structure dédiée à la programmation musicale et à l'organisation de soirées de qualité pour la communauté Dauphine et au-delà.">Les Nuits Dauphine est le <strong>label événementiel du BDE</strong> — une structure dédiée à la programmation musicale et à l'organisation de soirées de qualité pour la communauté Dauphine et au-delà.</p>
@@ -379,26 +372,22 @@
 <p data-en="Exclusive showcases are organized under the Les Nuits Dauphine label — including &lt;strong&gt;Gims&lt;/strong&gt; and &lt;strong&gt;Gazo in 2026&lt;/strong&gt;." data-fr="C'est sous le label Les Nuits Dauphine que sont organisés les showcases exclusifs — dont &lt;strong&gt;Gims&lt;/strong&gt; et &lt;strong&gt;Gazo en 2026&lt;/strong&gt;.">C'est sous le label Les Nuits Dauphine que sont organisés les showcases exclusifs — dont <strong>Gims</strong> et <strong>Gazo en 2026</strong>.</p>
 </div>
 <div style="margin-top:32px;">
-<a class="btn" data-en="Label Partnership →" data-fr="Partenariat label →" href="partenaires.html">Partenariat label →</a>
+<a class="btn" data-en="Label Partnership →" data-fr="Partenariat label" href="partenaires.html">Partenariat label</a>
 </div>
 </div>
-<div class="reveal" style="transition-delay:0.15s;">
+<div>
 <div class="identity-stats">
 <div class="identity-stat">
 <div class="identity-stat-num">4k+</div>
-<div class="identity-stat-label" data-en="Instagram Followers" data-fr="Abonnés Instagram">Abonnés Instagram</div>
-</div>
-<div class="identity-stat">
-<div class="identity-stat-num">5+</div>
-<div class="identity-stat-label" data-en="Events / year" data-fr="Soirées / an">Soirées / an</div>
+<div class="identity-stat-label" data-en="Label Instagram followers" data-fr="Abonnés Instagram du label">Abonnés Instagram du label</div>
 </div>
 <div class="identity-stat">
 <div class="identity-stat-num">Paris</div>
-<div class="identity-stat-label" data-en="Premium Venues" data-fr="Venues premium">Venues premium</div>
+<div class="identity-stat-label" data-en="Paris venues" data-fr="Salles parisiennes">Salles parisiennes</div>
 </div>
 <div class="identity-stat">
-<div class="identity-stat-num">2</div>
-<div class="identity-stat-label" data-en="Major Showcases" data-fr="Showcases majeurs">Showcases majeurs</div>
+<div class="identity-stat-num">Rap</div>
+<div class="identity-stat-label" data-en="Exclusive showcases" data-fr="Showcases exclusifs">Showcases exclusifs</div>
 </div>
 </div>
 </div>
@@ -406,57 +395,55 @@
 </div>
 </section>
 <!-- PHOTO PLEINE LARGEUR -->
-<div class="photo-full reveal">
+<div class="photo-full" data-frame>
 <img alt="Les Nuits Dauphine — ambiance" src="uploads/cap-145101.png" loading="lazy" decoding="async" />
 </div>
 <!-- SOIRÉES TYPES -->
-<section id="soirees">
+<section id="soirees" data-section-seam>
 <div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="Schedule" data-fr="Programmation">Programmation</div>
+<div>
 <h2 class="title-lg" data-en="Our Events" data-fr="Nos soirées">Nos soirées</h2>
 </div>
-<div class="soirees-grid reveal" style="transition-delay:0.1s;">
-<div class="soiree-cell">
-<div class="soiree-img">
-<img alt="Gala" src="uploads/gala-2026-248.jpg" loading="lazy" decoding="async" />
-</div>
-<div class="soiree-info">
-<div class="soiree-name">Gala Dauphine</div>
-<div class="soiree-meta" data-en="Annual event · Chalet du Lac&lt;br /&gt;1,500+ attendees · PSL co-organized" data-fr="Événement annuel · Chalet du Lac&lt;br /&gt;1 500+ participants · Co-organisé PSL">Événement annuel · Chalet du Lac<br/>1 500+ participants · Co-organisé PSL</div>
-</div>
-</div>
-<div class="soiree-cell">
+<div class="soirees-grid" data-frame>
+<a class="soiree-cell" href="howwedau.html">
 <div class="soiree-img">
 <img alt="How We Dau" src="uploads/DSC05863-scaled.jpg" loading="lazy" decoding="async" />
 </div>
 <div class="soiree-info">
-<div class="soiree-name">How We Dau</div>
+<h3 class="soiree-name">How We Dau</h3>
 <div class="soiree-meta" data-en="Flagship party · Multiple editions&lt;br /&gt;DJ sets · Exclusive showcases" data-fr="Soirée flagship · Plusieurs éditions&lt;br /&gt;DJ sets · Showcases exclusifs">Soirée flagship · Plusieurs éditions<br/>DJ sets · Showcases exclusifs</div>
 </div>
+</a>
+<a class="soiree-cell" href="evenements.html#gala">
+<div class="soiree-img">
+<img alt="Gala" src="uploads/gala-2026-248.jpg" loading="lazy" decoding="async" />
 </div>
-<div class="soiree-cell">
+<div class="soiree-info">
+<h3 class="soiree-name">Gala Dauphine</h3>
+<div class="soiree-meta" data-en="Annual event · Chalet du Lac&lt;br /&gt;1,500+ attendees · PSL co-organized" data-fr="Événement annuel · Chalet du Lac&lt;br /&gt;1 500+ participants · Co-organisé PSL">Événement annuel · Chalet du Lac<br/>1 500+ participants · Co-organisé PSL</div>
+</div>
+</a>
+<a class="soiree-cell" href="evenements.html#wei">
 <div class="soiree-img">
 <img alt="WEI" src="uploads/DSC06115-scaled.jpg" loading="lazy" decoding="async" />
 </div>
 <div class="soiree-info">
-<div class="soiree-name">WEI · Soirées d'intégration</div>
+<h3 class="soiree-name">WEI · Soirées d'intégration</h3>
 <div class="soiree-meta" data-en="Integration weekend · 600+ students&lt;br /&gt;Themed parties · Back to school" data-fr="Weekend d'intégration · 600+ étudiants&lt;br /&gt;Soirées thématiques · Rentrée">Weekend d'intégration · 600+ étudiants<br/>Soirées thématiques · Rentrée</div>
 </div>
-</div>
+</a>
 </div>
 </div>
 </section>
 <!-- SHOWCASES -->
-<section id="showcases-nuits">
+<section id="showcases-nuits" data-section-seam>
 <div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="Live Performances" data-fr="Performances live">Performances live</div>
+<div>
 <h2 class="title-lg">Showcases</h2>
 <p class="body-md" data-en="Major artists from the French rap scene in exclusive showcases at Paris Dauphine-PSL — each How We Dau edition is organized under the Les Nuits Dauphine label." data-fr="Des artistes majeurs de la scène rap française en showcase exclusif à Paris Dauphine-PSL — chaque édition How We Dau est organisée sous le label Les Nuits Dauphine." style="max-width:560px;margin-top:16px;">Des artistes majeurs de la scène rap française en showcase exclusif à Paris Dauphine-PSL — chaque édition How We Dau est organisée sous le label Les Nuits Dauphine.</p>
 </div>
-</div>
-<div class="showcases-nuits-grid reveal" style="transition-delay:0.1s;">
+<a class="text-link label-showcases-link" href="howwedau.html" data-fr="Découvrir How We Dau" data-en="Explore How We Dau">Découvrir How We Dau</a>
+<div class="showcases-nuits-grid" data-frame>
 <div class="showcase-nuits-item">
 <img alt="Gazo 2026" src="uploads/cap-145216.png" loading="lazy" decoding="async" />
 <div class="showcase-nuits-overlay"></div>
@@ -512,15 +499,16 @@
 </div>
 </div>
 </div>
+</div>
 </section>
 <!-- GALERIE -->
-<section id="galerie-nuits">
+<section id="galerie-nuits" data-section-seam>
 <div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="Gallery" data-fr="Galerie">Galerie</div>
+<div>
 <h2 class="title-lg" data-en="Photos" data-fr="Photos">Photos</h2>
+<a class="text-link" href="galerie-nuitdauphine.html" data-fr="Ouvrir la galerie Nuit Dauphine" data-en="Open the Nuit Dauphine gallery">Ouvrir la galerie Nuit Dauphine</a>
 </div>
-<div class="galerie-masonry reveal" style="transition-delay:0.1s;">
+<div class="galerie-masonry">
 <div class="gal-item"><img alt="" src="uploads/DSC04314-scaled.jpg" loading="lazy" decoding="async" /></div>
 <div class="gal-item"><img alt="" src="uploads/DSC04346-scaled.jpg" loading="lazy" decoding="async" /></div>
 <div class="gal-item"><img alt="" src="uploads/DSC04400-scaled.jpg" loading="lazy" decoding="async" /></div>
@@ -539,14 +527,14 @@
 <!-- INSTAGRAM CTA -->
 <section id="insta-cta">
 <div class="container">
-<div class="insta-cta-inner reveal">
+<div class="insta-cta-inner">
 <div class="insta-cta-text">
 <h2 data-en="Follow Les Nuits Dauphine" data-fr="Suivre Les Nuits Dauphine">Suivre Les Nuits Dauphine</h2>
 <p data-en="All programming, announcements and photos in real time." data-fr="Toute la programmation, les annonces et les photos en temps réel.">Toute la programmation, les annonces et les photos en temps réel.</p>
 </div>
 <div class="insta-cta-btns">
-<a class="btn btn-red" href="https://www.instagram.com/lesnuitsdauphine/" target="_blank">@lesnuitsdauphine →</a>
-<a class="btn" href="https://www.instagram.com/bdedauphine/" target="_blank">@bdedauphine →</a>
+<a class="btn btn-red" href="https://www.instagram.com/lesnuitsdauphine/" target="_blank">@lesnuitsdauphine</a>
+<a class="btn" href="https://www.instagram.com/bdedauphine/" target="_blank">@bdedauphine</a>
 </div>
 </div>
 </div>
@@ -555,12 +543,13 @@
      FOOTER GÉNÉRÉ AUTOMATIQUEMENT
      Source : /data/site.js
      Modifier email, téléphone, année, réseaux sociaux dans data/site.js.
-     ===================================================== --><footer data-render="footer"></footer>
+     ===================================================== --></main>
+<footer data-render="footer"></footer>
 <!-- =====================================================
      MODAL BILLETTERIE GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > ticket
      Modifier le lien Shotgun dans data/site.js.
-     ===================================================== --><div class="modal-overlay" data-render="ticket-modal" id="ticketModal" onclick="closeModalOnBg(event)"></div>
+     ===================================================== --><dialog class="modal-overlay" data-render="ticket-modal" id="ticketModal" data-label-fr="Billetterie" data-label-en="Ticketing"></dialog>
 <!-- =====================================================
      AFFICHE DE L'ÉVÉNEMENT À VENIR — contenu généré par js/render.js
      Réglages : csv/config.csv (affiche_*) et csv/events.csv (colonnes AFFICHE *)
@@ -572,37 +561,10 @@
      Les fichiers /js/*.js transforment ces données en HTML.
      ===================================================== -->
 <script src="data/site.js"></script>
-<script src="data/sponsors.js"></script>
 <script src="data/events.js"></script>
-<script src="data/galleries.js"></script>
-<script src="data/generations.js"></script>
-<script src="data/artists.js"></script>
-<script src="data/pages.js"></script>
-<script src="data/legal.js"></script>
 <script src="js/components.js"></script>
 <script src="js/render.js"></script>
 <script src="js/main.js"></script>
 <script src="js/affiche.js"></script>
-<script>
-    const dot=document.getElementById('cursorDot'),blob=document.getElementById('cursorBlob');
-    let mx=0,my=0,bx=0,by=0;
-    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-    function ab(){bx+=(mx-bx)*0.07;by+=(my-by)*0.07;blob.style.left=bx+'px';blob.style.top=by+'px';requestAnimationFrame(ab);}ab();
-    const nav=document.getElementById('nav');
-    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
-    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:0.08});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-    function toggleNav(){const b=document.getElementById('navBurger'),l=document.getElementById('navLinks');b.classList.toggle('open');l.classList.toggle('open');document.body.style.overflow=l.classList.contains('open')?'hidden':'';}
-    document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');document.getElementById('navBurger').classList.remove('open');document.body.style.overflow='';}));
-    const modal=document.getElementById('ticketModal');
-    function openModal(e){if(e)e.preventDefault();modal.classList.add('open');document.body.style.overflow='hidden';}
-    function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
-    function closeModalOnBg(e){if(e.target===modal)closeModal();}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-    const LANG_KEY='bde-lang';
-    function applyLang(lang){document.documentElement.lang=lang;const b=document.getElementById('langToggle');if(b)b.textContent=lang==='en'?'FR':'EN';document.querySelectorAll('[data-fr]').forEach(el=>{el.innerHTML=lang==='en'?el.dataset.en:el.dataset.fr;});localStorage.setItem(LANG_KEY,lang);}
-    function toggleLang(){applyLang(document.documentElement.lang==='fr'?'en':'fr');}
-    (function(){const s=localStorage.getItem(LANG_KEY);if(s){applyLang(s);return;}if(!(navigator.language||'fr').toLowerCase().startsWith('fr'))applyLang('en');})();
-  </script>
 </body>
 </html>

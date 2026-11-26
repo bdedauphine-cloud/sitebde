@@ -12,6 +12,7 @@ on:
       - 'data/sponsors.js'
       - 'data/galleries.js'
       - 'data/artists.js'
+      - 'data/generations.js'
 
 jobs:
   sync:
@@ -26,7 +27,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4.2.2
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
@@ -39,14 +40,20 @@ jobs:
       # ── Détection : qu'est-ce qui a changé ? ─────────────────────────
       - name: Detect changed files
         id: detect
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
-          CHANGED=$(git diff --name-only HEAD~1 HEAD)
+          if git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            CHANGED=$(git diff --name-only "$BEFORE" HEAD)
+          else
+            CHANGED=$(git diff-tree --no-commit-id --name-only -r --root HEAD)
+          fi
           echo "Fichiers modifiés : $CHANGED"
 
           if echo "$CHANGED" | grep -qE "^csv/.*\.csv$"; then
             echo "trigger=csv" >> $GITHUB_OUTPUT
             echo "→ CSV modifié — mise à jour de data/*.js"
-          elif echo "$CHANGED" | grep -qE "^data/(site|events|sponsors|galleries|artists)\.js$"; then
+          elif echo "$CHANGED" | grep -qE "^data/(site|events|sponsors|galleries|artists|generations)\.js$"; then
             echo "trigger=js" >> $GITHUB_OUTPUT
             echo "→ data/*.js modifié — mise à jour des CSV"
           else
@@ -73,7 +80,7 @@ jobs:
 
           git add \
             data/site.js data/events.js data/sponsors.js \
-            data/galleries.js data/artists.js \
+            data/galleries.js data/artists.js data/generations.js \
             csv/
 
           if git diff --staged --quiet; then

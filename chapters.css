@@ -1,0 +1,156 @@
+/* Notre label et Notre histoire partagent les espacements du site. */
+.chapter-nav {
+  position: static;
+  display: block;
+  height: auto;
+  padding: 0;
+  border-block: 1px solid var(--border);
+}
+.chapter-nav-inner { display: flex; flex-wrap: wrap; column-gap: clamp(16px, 3.5vw, 48px); }
+.chapter-nav a,
+.label-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .3em;
+}
+.chapter-nav a:is(:hover, :focus-visible),
+.label-hero-actions a:is(:hover, :focus-visible) {
+  color: var(--white);
+  text-decoration-color: currentColor;
+}
+.label-hero-actions { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.label-hero-actions .partner-main-link {
+  color: var(--white);
+  font-weight: 500;
+  text-decoration-color: var(--red-text);
+  text-decoration-thickness: 2px;
+}
+
+/* Les Nuits Dauphine */
+.label-hero .nuits-hero-bg img { filter: brightness(.89) saturate(.93); }
+.identity-grid {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
+  gap: var(--layout-gap);
+}
+.identity-text p { color: var(--text-secondary); max-width: 64ch; }
+.identity-stats { margin-top: 12px; border-left: 0; column-gap: 16px; }
+.identity-stat { padding: 16px 0; border-right: 0; }
+.identity-stat-num { font-size: clamp(21px, 3.1vw, 35px); }
+.identity-stat-label { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--text-secondary); }
+.photo-full { aspect-ratio: clamp(1.85, 2.5, 3); max-height: 64svh; }
+.photo-full img { filter: brightness(.89) saturate(.93); }
+
+.soirees-grid {
+  grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
+  gap: 0 24px;
+  border: 0;
+  margin-top: var(--block-gap);
+}
+.soiree-cell {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: 12px;
+  align-items: center;
+  border-right: 0;
+  padding-block: 12px;
+  color: var(--white);
+  text-decoration: none;
+}
+.soiree-cell:first-child { display: block; grid-row: span 2; padding: 0; }
+.soiree-cell:not(:first-child) .soiree-img { aspect-ratio: 1; }
+.soiree-cell:first-child .soiree-img { aspect-ratio: 16/10; }
+.soiree-cell .soiree-img img { filter: brightness(.9) saturate(.92); }
+.soiree-cell .soiree-info { padding: 0; }
+.soiree-cell:first-child .soiree-info { padding-block: 16px; }
+.soiree-cell:is(:hover, :focus-visible) .soiree-name {
+  text-decoration: underline;
+  text-underline-offset: .26em;
+}
+.soiree-meta { color: var(--text-secondary); font-size: 14px; }
+.soiree-name { line-height: 1.22; overflow-wrap: anywhere; }
+
+.label-showcases-link, #galerie-nuits .text-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 12px; text-decoration-color: currentColor; }
+.showcases-nuits-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: var(--block-gap);
+}
+.showcase-nuits-item { grid-column: span 4; aspect-ratio: 4/3; border: 0; }
+.showcase-nuits-item:first-child { grid-column: span 7; }
+.showcase-nuits-item:nth-child(2) { grid-column: span 5; }
+.showcase-nuits-item:first-child,
+.showcase-nuits-item:nth-child(2) { aspect-ratio: auto; min-height: clamp(270px, 31vw, 420px); }
+.showcase-nuits-item:last-child { grid-column: span 12; aspect-ratio: 3.5; }
+.showcase-nuits-item img { filter: brightness(.78) saturate(.9); }
+.showcase-nuits-item:hover img { filter: brightness(.9) saturate(.98); }
+.showcase-nuits-overlay { background: linear-gradient(to top, rgba(8,8,8,.98), rgba(8,8,8,.7) 25%, transparent 68%); }
+.showcase-nuits-info { padding: clamp(12px, 2vw, 24px); }
+.showcase-nuits-year, .showcase-nuits-event { color: var(--text-secondary); font-size: 13px; letter-spacing: 0; text-transform: none; }
+.showcase-nuits-name { font-size: clamp(19px, 3.5vw, 42px); }
+
+/* Notre histoire. Sticky items are bounded by their own article. */
+#structure .structure-grid {
+  grid-template-areas: "intro media" "details media";
+  row-gap: 16px;
+  align-items: start;
+}
+.structure-intro { grid-area: intro; }
+.structure-intro h2 { margin-bottom: 16px; }
+.structure-intro p:last-child { margin-bottom: 0; }
+.structure-details { grid-area: details; }
+#structure .structure-photo { aspect-ratio: auto; }
+#structure .structure-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: none;
+}
+.structure-visual { grid-area: media; align-self: start; }
+.structure-visual figcaption { margin-top: 8px; color: var(--text-secondary); font-size: 14px; }
+#poles .pole-grid { align-items: start; }
+
+@media (min-width: 901px) and (min-height: 570px) {
+  .structure-visual, #poles .pole-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+  }
+}
+@media (max-width: 900px) {
+  .identity-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .identity-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #structure .structure-grid { grid-template-areas: "intro" "media" "details"; }
+}
+@media (max-width: 620px) {
+  .soirees-grid { grid-template-columns: minmax(0, 1fr); }
+  .identity-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .soiree-cell:first-child { grid-row: auto; }
+  .soiree-cell:not(:first-child) .soiree-img { aspect-ratio: 4/3; }
+  .showcase-nuits-item,
+  .showcase-nuits-item:first-child,
+  .showcase-nuits-item:nth-child(2),
+  .showcase-nuits-item:last-child { grid-column: span 6; min-height: 0; aspect-ratio: 4/5; }
+  .showcase-nuits-item:first-child,
+  .showcase-nuits-item:last-child { grid-column: span 12; aspect-ratio: 16/10; }
+}
+@media (max-width: 620px) and (min-height: 570px) {
+  #poles .pole-grid { display: block; }
+  #poles .pole-sidebar {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 2;
+    background: var(--black);
+    padding-block: 8px;
+    margin-bottom: 12px;
+  }
+  #poles .pole-members { margin-bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soiree-cell .soiree-img img, .showcase-nuits-item img { transition: none; }
+  .soiree-cell:hover .soiree-img img, .showcase-nuits-item:hover img { transform: none; }
+}

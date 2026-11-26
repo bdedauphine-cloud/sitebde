@@ -28,97 +28,144 @@
 <meta content="Devenez partenaire du BDE Dauphine — 10 000 étudiants de Paris Dauphine-PSL, une audience jeune et internationale." name="twitter:description"/>
 <meta content="https://bdedauphine.fr/uploads/og-bde-dauphine.jpg" name="twitter:image"/>
 <link href="style.css" rel="stylesheet"/>
-<style>
-    .page-hero { padding: 140px 0 80px; border-bottom: 1px solid var(--border); }
-    .page-hero-inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; }
-
-    /* ── AUDIENCE (wider cells) ── */
-    #audience { padding: 100px 0; border-bottom: 1px solid var(--border); }
-    .audience-numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-left: 1px solid var(--border); margin-top: 56px; }
-    .audience-cell { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 44px 48px; min-width: 180px; }
-    .audience-num { font-family: var(--font-title); font-size: clamp(32px, 4.5vw, 52px); font-weight: 900; letter-spacing: -0.03em; line-height: 1; margin-bottom: 10px; white-space: nowrap; }
-    .audience-label { font-size: 13px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.4; }
-
-    /* ── SPONSORS WITH LOGOS ── */
-    #sponsors { padding: 100px 0; border-bottom: 1px solid var(--border); }
-    .sponsors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--border); border-left: 1px solid var(--border); margin-top: 56px; }
-    .sponsor-card { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 40px 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-decoration: none; color: var(--white); cursor: none; transition: background 0.2s; text-align: center; }
-    .sponsor-card:hover { background: rgba(244,242,238,0.03); }
-    .sponsor-card-logo { width: 120px; height: 120px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: var(--font-title); font-size: 28px; font-weight: 700; color: var(--muted); background: rgba(244,242,238,0.02); overflow: hidden; flex-shrink: 0; }
-    .sponsor-card-logo img { max-width: 90%; max-height: 90%; object-fit: contain; display: block; filter: grayscale(1) brightness(1.45); opacity: 0.78; transition: filter 0.25s ease, opacity 0.25s ease, transform 0.25s ease; }
-    .sponsor-card:hover .sponsor-card-logo img { filter: grayscale(0) brightness(1); opacity: 1; transform: scale(1.05); }
-    .sponsor-card-name { font-family: var(--font-title); font-size: 15px; font-weight: 700; letter-spacing: 0.01em; }
-    .sponsor-card-type { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; }
-    .sponsor-card-link { font-size: 12px; color: var(--red); margin-top: 4px; transition: opacity 0.2s; }
-    .sponsor-card:hover .sponsor-card-link { opacity: 0.7; }
-
-    /* ── FORMATS ── */
-    #formats { padding: 100px 0; border-bottom: 1px solid var(--border); }
-    .formats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--border); border-left: 1px solid var(--border); margin-top: 56px; }
-    .format-cell { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 36px 28px; }
-    .format-icon { width: 32px; height: 2px; background: var(--red); margin-bottom: 20px; }
-    .format-title { font-family: var(--font-title); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 12px; }
-    .format-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
-
-    /* ── CTA ── */
-    #cta-partner { padding: 100px 0; }
-    .cta-partner-inner { border: 1px solid var(--border); padding: 64px; display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: center; }
-    .cta-partner-inner h2 { font-family: var(--font-title); font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 16px; line-height: 1.1; }
-    .cta-partner-inner p { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 520px; }
-    .cta-partner-contacts { display: flex; flex-direction: column; gap: 20px; flex-shrink: 0; }
-    .cta-contact-item { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-    .cta-contact-item span { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
-    .cta-contact-item a, .cta-contact-item strong { font-size: 15px; color: var(--white); text-decoration: none; cursor: none; font-weight: 400; transition: color 0.2s; }
-    .cta-contact-item a:hover { color: var(--muted); }
-
-    
-@media (max-width: 900px) {
-  .page-hero-inner { flex-direction: column; align-items: flex-start; }
-  .dauphine-intro-grid { grid-template-columns: 1fr !important; gap: 20px !important; }
-  .audience-numbers { grid-template-columns: 1fr 1fr; }
-  .sponsors-grid { grid-template-columns: 1fr 1fr; }
-  .formats-grid { grid-template-columns: 1fr; }
-  .cta-partner-inner { grid-template-columns: 1fr; padding: 32px; }
-  .cta-partner-contacts { align-items: flex-start; }
-  .cta-contact-item { align-items: flex-start; }
-
-  .sponsor-card-logo img {
-    filter: grayscale(0) brightness(1);
-    opacity: 1;
-  }
-}
-
-  </style>
-</meta></head>
-<body>
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-blob" id="cursorBlob"></div>
+</meta><link href="edition.css" rel="stylesheet"/>
+<link href="partners.css" rel="stylesheet"/>
+</head>
+<body class="page-partners">
+<a class="skip-link" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 <!-- =====================================================
      NAVIGATION GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > navigation
      Modifier les libellés et liens dans data/site.js.
      Ne pas écrire les liens de menu directement ici.
-     ===================================================== --><nav data-render="nav" id="nav"></nav>
-<div class="page-hero">
-<div class="container">
-<div class="page-hero-inner">
-<div>
-<div class="label-sm reveal" data-en="Partnership" data-fr="Collaboration">Collaboration</div>
-<h1 class="title-xl reveal" data-en="Partners" data-fr="Partenaires" style="transition-delay:0.05s;">Partenaires</h1>
-</div>
-<p class="body-lg reveal" data-en="10,000 Dauphine students. A young, dynamic, international audience. A partnership with the BDE means a direct presence in their daily lives." data-fr="10&amp;nbsp;000 étudiants Dauphine. Une audience jeune, dynamique, internationale. Un partenariat avec le BDE, c'est une présence directe dans leur quotidien." style="max-width:380px; transition-delay:0.1s;">
+     ===================================================== --><nav data-render="nav" id="nav" data-label-fr="Navigation principale" data-label-en="Main navigation"></nav>
+<main id="contenu" tabindex="-1">
+  <section class="partner-opening" aria-labelledby="partner-title">
+    <div class="container partner-opening-inner">
+      <div class="partner-opening-copy">
+        <h1 id="partner-title" class="title-xl" data-fr="Partenaires" data-en="Partners">Partenaires</h1>
+        <p class="body-lg" data-en="10,000 Dauphine students. A young, dynamic, international audience. A partnership with the BDE means a direct presence in their daily lives." data-fr="10&amp;nbsp;000 étudiants Dauphine. Une audience jeune, dynamique, internationale. Un partenariat avec le BDE, c'est une présence directe dans leur quotidien.">
           10 000 étudiants Dauphine. Une audience jeune, dynamique, internationale. Un partenariat avec le BDE, c'est une présence directe dans leur quotidien.
         </p>
-</div>
-</div>
-</div>
-<!-- AUDIENCE (wider cells) -->
-<section id="audience">
-<div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="Our Audience" data-fr="Notre audience">Notre audience</div>
-<h2 class="title-lg" data-en="The Numbers That Matter" data-fr="Les chiffres qui comptent">Les chiffres qui comptent</h2>
-<div class="dauphine-intro-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px;margin-bottom:0;">
+        <div class="partner-opening-actions">
+          <a href="#formats" class="partner-primary" data-fr="Découvrir les formats" data-en="Explore partnership formats">Découvrir les formats</a>
+          <a href="#cta-partner" class="partner-secondary" data-fr="Contacter le BDE" data-en="Contact the BDE">Contacter le BDE</a>
+        </div>
+      </div>
+      <div class="partner-opening-photos">
+        <figure class="partner-opening-gala">
+          <img src="uploads/gala-2026-236-strip.webp" alt="Participants au Gala Dauphine" width="1080" height="720" fetchpriority="high" decoding="async">
+          <figcaption>Gala Dauphine · 2026</figcaption>
+        </figure>
+        <figure class="partner-opening-croisette">
+          <img src="uploads/croisette-2025-01-strip.webp" alt="La tour Eiffel vue depuis la croisière étudiante" loading="lazy" decoding="async">
+          <figcaption>La Croisette</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <nav class="partner-jumps" data-label-fr="Sur cette page" data-label-en="On this page">
+    <div class="container partner-jumps-inner">
+      <a href="#formats" data-fr="Les formats" data-en="Partnership formats">Les formats</a>
+      <a href="#sponsors" data-fr="Nos partenaires" data-en="Our partners">Nos partenaires</a>
+      <a href="#audience" data-fr="Notre audience" data-en="Our audience">Notre audience</a>
+      <a href="#cta-partner" data-fr="Contact" data-en="Contact">Contact</a>
+    </div>
+  </nav>
+
+  <section id="formats" class="partner-formats" aria-labelledby="formats-title" data-section-seam>
+    <div class="container">
+      <header class="partner-section-heading">
+        <h2 id="formats-title" class="title-lg" data-fr="Formats de partenariat" data-en="Ways to partner">Formats de partenariat</h2>
+        <p data-fr="Choisissez d’abord où rencontrer les étudiants, puis le type de collaboration qui vous convient." data-en="Start by choosing where to reach students, then decide how you want to work with us.">Choisissez d’abord où rencontrer les étudiants, puis le type de collaboration qui vous convient.</p>
+      </header>
+      <h3 class="partner-group-title" data-fr="Où être visible" data-en="Where to be visible">Où être visible</h3>
+      <div class="partner-offer-spread">
+        <article class="partner-offer partner-offer--events">
+      <figure class="offer-media" data-frame><img src="uploads/gala-2026-248.jpg" alt="Public réuni pour le Gala Dauphine" loading="lazy" decoding="async"></figure>
+      <div class="offer-copy">
+        <h4 class="format-title" data-en="Event Presence" data-fr="Présence événementielle">Présence événementielle</h4>
+        <p class="format-preview" data-fr="Stands, distributions et affichage" data-en="Booths, sampling and signage">Stands, distributions et affichage</p>
+        <p class="format-desc" data-en="Direct visibility at our events: Gala (1,500+), How We Dau, WEI (700), Nuit Dauphine, Croisette. Stand, distribution, signage, on-site branding." data-fr="Visibilité directe sur nos événements : Gala (1 500+), How We Dau, WEI (700), Nuit Dauphine, Croisette. Stand, distribution, affichage, branding sur place.">Visibilité directe sur nos événements : Gala (1 500+), How We Dau, WEI (700), Nuit Dauphine, Croisette. Stand, distribution, affichage, branding sur place.</p>
+      </div>
+    </article>
+        <article class="partner-offer partner-offer--digital">
+
+      <div class="offer-copy">
+        <h4 class="format-title" data-en="Digital Partnership" data-fr="Partenariat digital">Partenariat digital</h4>
+        <p class="format-preview" data-fr="Stories, publications et newsletters" data-en="Stories, posts and newsletters">Stories, publications et newsletters</p>
+        <p class="format-desc" data-en="Mentions on our social media (@bdedauphine, @lesnuitsdauphine), stories, sponsored posts, newsletter integrations. Qualified audience, high engagement rate." data-fr="Mentions sur nos réseaux sociaux (@bdedauphine, @lesnuitsdauphine), stories, posts sponsorisés, intégrations newsletters. Audience qualifiée, taux d'engagement élevé.">Mentions sur nos réseaux sociaux (@bdedauphine, @lesnuitsdauphine), stories, posts sponsorisés, intégrations newsletters. Audience qualifiée, taux d'engagement élevé.</p>
+      </div>
+    </article>
+        <article class="partner-offer partner-offer--campus">
+
+      <div class="offer-copy">
+        <h4 class="format-title" data-en="Campus Partnership" data-fr="Partenariat campus">Partenariat campus</h4>
+        <p class="format-preview" data-fr="Flyers et offres étudiantes" data-en="Flyers and student offers">Flyers et offres étudiantes</p>
+        <p class="format-desc" data-en="Signage on the Dauphine campus, flyer and special offer distribution, presence in the BDE's official communications to 10,000 students." data-fr="Affichage sur le campus Dauphine, distribution de flyers et offres spéciales, présence dans les communications officielles du BDE aux 10&amp;nbsp;000 étudiants.">Affichage sur le campus Dauphine, distribution de flyers et offres spéciales, présence dans les communications officielles du BDE aux 10 000 étudiants.</p>
+      </div>
+    </article>
+        <article class="partner-offer partner-offer--artist">
+      <figure class="offer-media" data-frame><img src="uploads/DSC05863-scaled-card.webp" alt="Public pendant un showcase de How We Dau" loading="lazy" decoding="async"></figure>
+      <div class="offer-copy">
+        <h4 class="format-title" data-en="Artist Collaboration" data-fr="Collaboration artiste">Collaboration artiste</h4>
+        <p class="format-preview" data-fr="Activations pendant les showcases" data-en="Brand activations at showcases">Activations pendant les showcases</p>
+        <p class="format-desc" data-en="Brand activation at our exclusive showcases (Gazo, Gims, SCH…). Unique visibility opportunity with a live, student and engaged audience." data-fr="Activation de marque lors de nos showcases exclusifs (Gazo, Gims, SCH…). Opportunité de visibilité unique auprès d'une audience en live, étudiante et engagée.">Activation de marque lors de nos showcases exclusifs (Gazo, Gims, SCH…). Opportunité de visibilité unique auprès d'une audience en live, étudiante et engagée.</p>
+      </div>
+    </article>
+      </div>
+      <div class="partner-engagement">
+        <header class="engagement-heading">
+          <h3 class="partner-group-title" data-fr="Comment travailler ensemble" data-en="How to work together">Comment travailler ensemble</h3>
+          <a href="#cta-partner" class="partner-secondary" data-fr="Parler de votre projet" data-en="Discuss your project">Parler de votre projet</a>
+        </header>
+        <div class="partner-engagement-options">
+          <article class="partner-offer ">
+
+      <div class="offer-copy">
+        <h4 class="format-title" data-en="Custom Package" data-fr="Pack sur mesure">Pack sur mesure</h4>
+        <p class="format-preview" data-fr="Recrutement, notoriété ou acquisition" data-en="Recruitment, awareness or acquisition">Recrutement, notoriété ou acquisition</p>
+        <p class="format-desc" data-en="Specific need? We build a collaboration with you tailored to your objectives — recruitment, awareness, customer acquisition, brand image among young audiences." data-fr="Besoin spécifique ? On construit ensemble une collaboration adaptée à vos objectifs — recrutement, notoriété, acquisition client, image de marque auprès des jeunes.">Besoin spécifique ? On construit ensemble une collaboration adaptée à vos objectifs — recrutement, notoriété, acquisition client, image de marque auprès des jeunes.</p>
+      </div>
+    </article>
+          <article class="partner-offer ">
+
+      <div class="offer-copy">
+        <h4 class="format-title" data-en="Annual Partnership" data-fr="Partenariat annuel">Partenariat annuel</h4>
+        <p class="format-preview" data-fr="Présence sur l’ensemble de l’année" data-en="A presence throughout the year">Présence sur l’ensemble de l’année</p>
+        <p class="format-desc" data-en="Year-round presence across all our events and communications. Preferred format by our long-standing partners. Quote on request." data-fr="Présence tout au long de l'année sur l'ensemble de nos événements et communications. Format préféré par nos partenaires historiques. Devis sur demande.">Présence tout au long de l'année sur l'ensemble de nos événements et communications. Format préféré par nos partenaires historiques. Devis sur demande.</p>
+      </div>
+    </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sponsors" class="partner-support" aria-labelledby="sponsors-title" data-section-seam>
+    <div class="container">
+      <header class="partner-section-heading">
+        <h2 id="sponsors-title" class="title-lg" data-fr="Nos partenaires" data-en="Our partners">Nos partenaires</h2>
+        <p class="body-md partner-proof" data-en="Partners across banking, energy, fintech and mobility." data-fr="Des partenaires dans la banque, l’énergie, le paiement et la mobilité.">Des partenaires dans la banque, l’énergie, le paiement et la mobilité.</p>
+      </header>
+      <!-- Liste des partenaires issue de data/sponsors.js. -->
+      <div class="sponsors-grid" data-render="sponsor-cards"></div>
+    </div>
+  </section>
+
+  <section id="audience" class="partner-audience" aria-labelledby="audience-title" data-section-seam>
+    <div class="container">
+      <h2 id="audience-title" class="title-lg" data-fr="Notre audience en chiffres" data-en="Our audience in numbers">Notre audience en chiffres</h2>
+      <div class="partner-audience-layout">
+        <dl class="partner-audience-lead"><div class="audience-metric"><dt class="audience-label" data-en="Dauphine Students" data-fr="Étudiants Dauphine">Étudiants Dauphine</dt><dd>10 000</dd></div></dl>
+        <dl class="partner-audience-metrics"><div class="audience-metric"><dt class="audience-label" data-en="At the 2026 Gala" data-fr="Au Gala 2026">Au Gala 2026</dt><dd>1 500+</dd></div>
+<div class="audience-metric"><dt class="audience-label" data-en="BDE Instagram followers" data-fr="Abonnés Instagram du BDE">Abonnés Instagram du BDE</dt><dd>10k+</dd></div>
+<div class="audience-metric"><dt class="audience-label" data-en="WEI Attendees" data-fr="Participants WEI">Participants WEI</dt><dd>700</dd></div>
+<div class="audience-metric"><dt class="audience-label" data-en="Active members" data-fr="Membres actifs">Membres actifs</dt><dd>45</dd></div>
+<div class="audience-metric"><dt class="audience-label" data-en="Years of history" data-fr="Ans d'histoire">Ans d'histoire</dt><dd>46</dd></div>
+<div class="audience-metric"><dt class="audience-label" data-en="University network" data-fr="Réseau universitaire">Réseau universitaire</dt><dd>PSL</dd></div></dl>
+      </div>
+      <div class="dauphine-intro-grid">
 <p class="body-md" data-en="&lt;strong style='color:var(--white);'&gt;Paris Dauphine-PSL&lt;/strong&gt; is one of France's largest management and economics universities. A member of &lt;strong style='color:var(--white);'&gt;PSL (Paris Sciences &amp;amp; Lettres)&lt;/strong&gt; — ranked in the global top 30 (QS Rankings) — Dauphine welcomes nearly &lt;strong style='color:var(--white);'&gt;10,000 students&lt;/strong&gt;, with a large proportion of international students, in excellence programs in economics, finance, law, applied mathematics and social sciences." data-fr="&lt;strong style='color:var(--white);'&gt;Paris Dauphine-PSL&lt;/strong&gt; est l'une des plus grandes universités de gestion et d'économie de France. Membre de &lt;strong style='color:var(--white);'&gt;PSL (Paris Sciences &amp;amp; Lettres)&lt;/strong&gt; — classée dans le top 30 mondial (QS Rankings) — Dauphine accueille près de &lt;strong style='color:var(--white);'&gt;10 000 étudiants&lt;/strong&gt; dont une forte proportion d'internationaux, dans des formations d'excellence en économie, finance, droit, mathématiques appliquées et sciences sociales." style="line-height:1.75;">
 <strong style="color:var(--white);">Paris Dauphine-PSL</strong> est l'une des plus grandes universités de gestion et d'économie de France. Membre de <strong style="color:var(--white);">PSL (Paris Sciences &amp; Lettres)</strong> — classée dans le top 30 mondial (QS Rankings) — Dauphine accueille près de <strong style="color:var(--white);">10 000 étudiants</strong> dont une forte proportion d'internationaux, dans des formations d'excellence en économie, finance, droit, mathématiques appliquées et sciences sociales.
           </p>
@@ -126,79 +173,32 @@
             L'audience Dauphine est particulièrement prisée : étudiants ambitieux, futurs cadres et entrepreneurs, sensibles aux marques, mobilité internationale, fort pouvoir prescripteur. Un partenariat avec le BDE Dauphine, c'est un accès privilégié à cette communauté via les événements, les réseaux sociaux et les communications officielles tout au long de l'année.
           </p>
 </div>
-</div>
-<div class="audience-numbers reveal" style="transition-delay:0.1s;margin-top:40px;">
-<div class="audience-cell"><div class="audience-num">10 000</div><div class="audience-label" data-en="Dauphine Students" data-fr="Étudiants Dauphine">Étudiants Dauphine</div></div>
-<div class="audience-cell"><div class="audience-num">1 500+</div><div class="audience-label" data-en="At the 2025 Gala" data-fr="Au Gala 2025">Au Gala 2025</div></div>
-<div class="audience-cell"><div class="audience-num">10k+</div><div class="audience-label" data-en="Instagram Followers" data-fr="Abonnés Instagram">Abonnés Instagram</div></div>
-<div class="audience-cell"><div class="audience-num">700</div><div class="audience-label" data-en="WEI Attendees" data-fr="Participants WEI">Participants WEI</div></div>
-<div class="audience-cell"><div class="audience-num">15+</div><div class="audience-label" data-en="Events per year" data-fr="Soirées par an">Soirées par an</div></div>
-<div class="audience-cell"><div class="audience-num">46</div><div class="audience-label" data-en="Years of history" data-fr="Ans d'histoire">Ans d'histoire</div></div>
-<div class="audience-cell"><div class="audience-num">45</div><div class="audience-label" data-en="Active members" data-fr="Membres actifs">Membres actifs</div></div>
-<div class="audience-cell"><div class="audience-num">PSL</div><div class="audience-label" data-en="University network" data-fr="Réseau universitaire">Réseau universitaire</div></div>
-</div>
-</div>
-</section>
-<!-- SPONSORS WITH LOGOS -->
-<section id="sponsors">
-<div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="They trusted us" data-fr="Ils nous ont fait confiance">Ils nous ont fait confiance</div>
-<h2 class="title-lg" data-en="Our Partners" data-fr="Nos partenaires">Nos partenaires</h2>
-</div>
-<!-- =====================================================
-     CARTES SPONSORS AUTOMATIQUES
-     Source : /data/sponsors.js
-     Ajouter un logo dans /uploads/partners/ puis modifier data/sponsors.js.
-     active:false masque un sponsor. order change la position.
-     ===================================================== --><div class="sponsors-grid reveal" data-render="sponsor-cards" style="transition-delay:0.1s;"></div>
-</div>
-</section>
-<!-- FORMATS -->
-<section id="formats">
-<div class="container">
-<div class="reveal">
-<div class="label-sm" data-en="Partnership" data-fr="Collaboration">Collaboration</div>
-<h2 class="title-lg" data-en="Available Formats" data-fr="Formats possibles">Formats possibles</h2>
-</div>
-<div class="formats-grid reveal" style="transition-delay:0.1s;">
-<div class="format-cell"><div class="format-icon"></div><div class="format-title" data-en="Event Presence" data-fr="Présence événementielle">Présence événementielle</div><div class="format-desc" data-en="Direct visibility at our events: Gala (1,500+), How We Dau, WEI (700), Nuit Dauphine, Croisette. Stand, distribution, signage, on-site branding." data-fr="Visibilité directe sur nos événements : Gala (1 500+), How We Dau, WEI (700), Nuit Dauphine, Croisette. Stand, distribution, affichage, branding sur place.">Visibilité directe sur nos événements : Gala (1 500+), How We Dau, WEI (700), Nuit Dauphine, Croisette. Stand, distribution, affichage, branding sur place.</div></div>
-<div class="format-cell"><div class="format-icon"></div><div class="format-title" data-en="Digital Partnership" data-fr="Partenariat digital">Partenariat digital</div><div class="format-desc" data-en="Mentions on our social media (@bdedauphine, @lesnuitsdauphine), stories, sponsored posts, newsletter integrations. Qualified audience, high engagement rate." data-fr="Mentions sur nos réseaux sociaux (@bdedauphine, @lesnuitsdauphine), stories, posts sponsorisés, intégrations newsletters. Audience qualifiée, taux d'engagement élevé.">Mentions sur nos réseaux sociaux (@bdedauphine, @lesnuitsdauphine), stories, posts sponsorisés, intégrations newsletters. Audience qualifiée, taux d'engagement élevé.</div></div>
-<div class="format-cell"><div class="format-icon"></div><div class="format-title" data-en="Campus Partnership" data-fr="Partenariat campus">Partenariat campus</div><div class="format-desc" data-en="Signage on the Dauphine campus, flyer and special offer distribution, presence in the BDE's official communications to 10,000 students." data-fr="Affichage sur le campus Dauphine, distribution de flyers et offres spéciales, présence dans les communications officielles du BDE aux 10&amp;nbsp;000 étudiants.">Affichage sur le campus Dauphine, distribution de flyers et offres spéciales, présence dans les communications officielles du BDE aux 10 000 étudiants.</div></div>
-<div class="format-cell"><div class="format-icon"></div><div class="format-title" data-en="Artist Collaboration" data-fr="Collaboration artiste">Collaboration artiste</div><div class="format-desc" data-en="Brand activation at our exclusive showcases (Gazo, Gims, SCH…). Unique visibility opportunity with a live, student and engaged audience." data-fr="Activation de marque lors de nos showcases exclusifs (Gazo, Gims, SCH…). Opportunité de visibilité unique auprès d'une audience en live, étudiante et engagée.">Activation de marque lors de nos showcases exclusifs (Gazo, Gims, SCH…). Opportunité de visibilité unique auprès d'une audience en live, étudiante et engagée.</div></div>
-<div class="format-cell"><div class="format-icon"></div><div class="format-title" data-en="Custom Package" data-fr="Pack sur mesure">Pack sur mesure</div><div class="format-desc" data-en="Specific need? We build a collaboration with you tailored to your objectives — recruitment, awareness, customer acquisition, brand image among young audiences." data-fr="Besoin spécifique ? On construit ensemble une collaboration adaptée à vos objectifs — recrutement, notoriété, acquisition client, image de marque auprès des jeunes.">Besoin spécifique ? On construit ensemble une collaboration adaptée à vos objectifs — recrutement, notoriété, acquisition client, image de marque auprès des jeunes.</div></div>
-<div class="format-cell"><div class="format-icon"></div><div class="format-title" data-en="Annual Partnership" data-fr="Partenariat annuel">Partenariat annuel</div><div class="format-desc" data-en="Year-round presence across all our events and communications. Preferred format by our long-standing partners. Quote on request." data-fr="Présence tout au long de l'année sur l'ensemble de nos événements et communications. Format préféré par nos partenaires historiques. Devis sur demande.">Présence tout au long de l'année sur l'ensemble de nos événements et communications. Format préféré par nos partenaires historiques. Devis sur demande.</div></div>
-</div>
-</div>
-</section>
-<!-- CTA -->
-<section id="cta-partner">
-<div class="container">
-<div class="cta-partner-inner reveal">
-<div>
-<h2 data-en="Join our partners" data-fr="Rejoindre nos partenaires">Rejoindre nos partenaires</h2>
-<p data-en="Contact us to receive our full partnership dossier. We are open to all forms of collaboration — financial, in-kind, activation, co-branding. Our team responds within 48h." data-fr="Contactez-nous pour recevoir notre dossier de partenariat complet. Nous sommes ouverts à toute forme de collaboration — financière, en nature, activation, co-branding. Notre équipe répond sous 48h.">Contactez-nous pour recevoir notre dossier de partenariat complet. Nous sommes ouverts à toute forme de collaboration — financière, en nature, activation, co-branding. Notre équipe répond sous 48h.</p>
-<a class="btn btn-red" data-en="Contact us →" data-fr="Nous contacter →" href="mailto:bdedauphine@gmail.com" style="margin-top:28px;display:inline-block;">Nous contacter →</a>
-</div>
-<div class="cta-partner-contacts">
-<div class="cta-contact-item"><span>Email</span><a href="mailto:bdedauphine@gmail.com">bdedauphine@gmail.com</a></div>
-<div class="cta-contact-item"><span data-en="Phone" data-fr="Téléphone">Téléphone</span><a href="tel:0786219312">07 86 21 93 12</a></div>
-<div class="cta-contact-item"><span>Instagram</span><a href="https://www.instagram.com/bdedauphine/" target="_blank">@bdedauphine</a></div>
-<div class="cta-contact-item"><span data-en="Address" data-fr="Adresse">Adresse</span><strong>Place du Maréchal de Lattre<br/>75116 Paris</strong></div>
-</div>
-</div>
-</div>
-</section>
-<!-- =====================================================
-     FOOTER GÉNÉRÉ AUTOMATIQUEMENT
-     Source : /data/site.js
-     Modifier email, téléphone, année, réseaux sociaux dans data/site.js.
-     ===================================================== --><footer data-render="footer"></footer>
+    </div>
+  </section>
+
+  <section id="cta-partner" class="partner-close" aria-labelledby="partner-contact-title" data-section-seam>
+    <div class="container partner-close-layout">
+      <div class="partner-close-copy">
+        <h2 id="partner-contact-title" class="title-lg" data-fr="Rejoindre nos partenaires" data-en="Join our partners">Rejoindre nos partenaires</h2>
+        <p data-en="Contact us to receive our full partnership dossier. We are open to all forms of collaboration — financial, in-kind, activation, co-branding. Our team responds within 48h." data-fr="Contactez-nous pour recevoir notre dossier de partenariat complet. Nous sommes ouverts à toute forme de collaboration — financière, en nature, activation, co-branding. Notre équipe répond sous 48h.">Contactez-nous pour recevoir notre dossier de partenariat complet. Nous sommes ouverts à toute forme de collaboration — financière, en nature, activation, co-branding. Notre équipe répond sous 48h.</p>
+        <a href="mailto:bdedauphine@gmail.com" class="partner-primary" data-fr="Demander le dossier de partenariat" data-en="Request the partnership dossier">Demander le dossier de partenariat</a>
+      </div>
+      <address class="partner-contact-list">
+        <div class="cta-contact-item"><span>Email</span><a href="mailto:bdedauphine@gmail.com">bdedauphine@gmail.com</a></div>
+        <div class="cta-contact-item"><span data-en="Phone" data-fr="Téléphone">Téléphone</span><a href="tel:0786219312">07 86 21 93 12</a></div>
+        <div class="cta-contact-item"><span>Instagram</span><a href="https://www.instagram.com/bdedauphine/" target="_blank">@bdedauphine</a></div>
+        <div class="cta-contact-item" data-render="linkedin-contact"></div>
+        <div class="cta-contact-item"><span data-en="Address" data-fr="Adresse">Adresse</span><strong>Place du Maréchal de Lattre<br/>75116 Paris</strong></div>
+      </address>
+    </div>
+  </section>
+</main>
+<footer data-render="footer"></footer>
 <!-- =====================================================
      MODAL BILLETTERIE GÉNÉRÉE AUTOMATIQUEMENT
      Source : /data/site.js > ticket
      Modifier le lien Shotgun dans data/site.js.
-     ===================================================== --><div class="modal-overlay" data-render="ticket-modal" id="ticketModal" onclick="closeModalOnBg(event)"></div>
+     ===================================================== --><dialog class="modal-overlay" data-render="ticket-modal" id="ticketModal" data-label-fr="Billetterie" data-label-en="Ticketing"></dialog>
 <!-- =====================================================
      AFFICHE DE L'ÉVÉNEMENT À VENIR — contenu généré par js/render.js
      Réglages : csv/config.csv (affiche_*) et csv/events.csv (colonnes AFFICHE *)
@@ -212,33 +212,9 @@
 <script src="data/site.js"></script>
 <script src="data/sponsors.js"></script>
 <script src="data/events.js"></script>
-<script src="data/galleries.js"></script>
-<script src="data/generations.js"></script>
-<script src="data/artists.js"></script>
-<script src="data/pages.js"></script>
-<script src="data/legal.js"></script>
 <script src="js/components.js"></script>
 <script src="js/render.js"></script>
 <script src="js/main.js"></script>
 <script src="js/affiche.js"></script>
-<script>
-    const dot=document.getElementById('cursorDot'),blob=document.getElementById('cursorBlob');let mx=0,my=0,bx=0,by=0;
-    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
-    function ab(){bx+=(mx-bx)*0.07;by+=(my-by)*0.07;blob.style.left=bx+'px';blob.style.top=by+'px';requestAnimationFrame(ab);}ab();
-    const nav=document.getElementById('nav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
-    const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}});},{threshold:0.08});
-    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-    function toggleNav(){const b=document.getElementById('navBurger'),l=document.getElementById('navLinks');b.classList.toggle('open');l.classList.toggle('open');document.body.style.overflow=l.classList.contains('open')?'hidden':'';}
-    document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('navLinks').classList.remove('open');document.getElementById('navBurger').classList.remove('open');document.body.style.overflow='';}));
-    const modal=document.getElementById('ticketModal');
-    function openModal(e){if(e)e.preventDefault();modal.classList.add('open');document.body.style.overflow='hidden';}
-    function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
-    function closeModalOnBg(e){if(e.target===modal)closeModal();}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-    const LANG_KEY='bde-lang';
-    function applyLang(lang){document.documentElement.lang=lang;const b=document.getElementById('langToggle');if(b)b.textContent=lang==='en'?'FR':'EN';document.querySelectorAll('[data-fr]').forEach(el=>{el.innerHTML=lang==='en'?el.dataset.en:el.dataset.fr;});localStorage.setItem(LANG_KEY,lang);}
-    function toggleLang(){applyLang(document.documentElement.lang==='fr'?'en':'fr');}
-    (function(){const s=localStorage.getItem(LANG_KEY);if(s){applyLang(s);return;}if(!(navigator.language||'fr').toLowerCase().startsWith('fr'))applyLang('en');})();
-  </script>
 </body>
 </html>

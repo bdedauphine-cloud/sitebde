@@ -147,6 +147,7 @@ def build_site():
         "footerDescription": g("footerDescription"),
         "footerDescriptionEn": g("footerDescriptionEn"),
         "instagramUrl": g("instagramUrl"), "instagramLabel": g("instagramLabel"),
+        "linkedinUrl": g("linkedinUrl"),
         "nuitsInstagramUrl": g("nuitsInstagramUrl"), "nuitsInstagramLabel": g("nuitsInstagramLabel"),
         "tiktokUrl": g("tiktokUrl"), "facebookUrl": g("facebookUrl"),
         "defaultTicketUrl": g("defaultTicketUrl"),
