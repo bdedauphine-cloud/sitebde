@@ -43,13 +43,10 @@ window.BDE_INIT_MARQUEES = function () {
     let length = 0;
 
     function updateLabel() {
-      toggle.dataset.fr = paused ? 'Reprendre' : 'Pause';
-      toggle.dataset.en = paused ? 'Resume' : 'Pause';
-      toggle.dataset.labelFr = `${toggle.dataset.fr} · ${nameFr}`;
-      toggle.dataset.labelEn = `${toggle.dataset.en} · ${nameEn}`;
-      const english = document.documentElement.lang === 'en';
-      toggle.textContent = english ? toggle.dataset.en : toggle.dataset.fr;
-      toggle.setAttribute('aria-label', english ? toggle.dataset.labelEn : toggle.dataset.labelFr);
+      toggle.dataset.labelFr = 'Arrêter le défilement : ' + nameFr;
+      toggle.dataset.labelEn = 'Stop scrolling: ' + nameEn;
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('aria-label', document.documentElement.lang === 'en' ? toggle.dataset.labelEn : toggle.dataset.labelFr);
     }
 
     function move(now) {
